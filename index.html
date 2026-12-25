@@ -43,14 +43,43 @@ main{left:4vw;width:48vw}h1{font-size:clamp(35px,7vw,54px)}.desc{max-width:230px
 }
 @media (orientation:portrait) and (max-width:700px){header{padding:17px 20px}.orientation-toggle{top:14px;right:14px;padding:9px 10px;font-size:8px}.meta{font-size:8px;letter-spacing:.13em}main{left:24px;top:47%;width:calc(100vw - 48px)}h1{font-size:clamp(58px,15vw,82px)}.desc{font-size:12px;max-width:290px;margin:17px 0 20px}.kicker{margin-bottom:15px}nav{gap:18px;margin-top:22px}footer{left:20px;right:20px;bottom:14px;font-size:8px}.foot-right{display:none}.vignette{background:linear-gradient(90deg,rgba(17,17,16,.94),rgba(17,17,16,.48)),linear-gradient(0deg,rgba(17,17,16,.8),transparent 50%)}}
 @media (max-width:370px){h1{font-size:53px}.desc{max-width:255px}.btn{padding:13px 15px}}
+
+/* Driving HUD */
+#drive-ui{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;color:#f2eee5}
+body.driving header,body.driving main,body.driving footer,body.driving .orientation-toggle{display:none}
+body.driving #drive-ui{display:block}
+.hud-top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hud-chip{background:#171716c9;border:1px solid #ffffff40;backdrop-filter:blur(10px);padding:9px 12px;font-size:9px;letter-spacing:.12em;font-weight:800}
+.hud-chip strong{color:var(--orange);font-size:17px;display:block;margin-top:4px;letter-spacing:0}
+.hud-actions{display:flex;gap:7px;pointer-events:auto}
+.hud-btn,.drive-control{border:1px solid #ffffff55;background:#191917d9;color:#f2eee5;padding:10px 12px;font-size:9px;font-weight:900;letter-spacing:.1em;backdrop-filter:blur(10px);cursor:pointer;touch-action:none}
+.hud-btn:active,.drive-control:active,.drive-control.active{background:var(--orange);color:#171716}
+.hud-bottom{position:absolute;left:16px;right:16px;bottom:15px;display:flex;justify-content:space-between;align-items:flex-end}
+.drive-controls{display:flex;gap:9px;align-items:flex-end;pointer-events:auto}
+.drive-control{min-width:62px;min-height:57px;font-size:11px}
+.drive-control.gas{min-width:78px;min-height:72px;background:#d95b3d;color:#171716;border-color:#f0785c}
+.drive-control.brake{min-width:70px;min-height:62px}
+#drive-hint{position:absolute;left:50%;top:82px;transform:translateX(-50%);padding:8px 12px;background:#171716b8;color:#eee;font-size:9px;letter-spacing:.08em;white-space:nowrap}
+body.driving .vignette{display:none}
+@media (orientation:portrait){.hud-top{top:8px;left:8px;right:8px}.hud-bottom{left:8px;right:8px;bottom:8px}.drive-control{min-width:49px;min-height:52px;padding:8px;font-size:9px}.drive-control.gas{min-width:62px;min-height:64px}.drive-control.brake{min-width:56px;min-height:58px}.hud-chip{padding:7px 9px;font-size:8px}#drive-hint{top:68px;font-size:8px}}
 </style>
 </head>
 <body>
 <div id="scene"></div><div class="vignette"></div>
 <header><div class="brand"><div class="mark">TJ</div><span>GAME—TJ</span></div></header><button class="orientation-toggle" id="rotate"><span class="symbol">↗</span><span id="rotate-label">MODE LANDSCAPE</span></button>
 <main><div class="kicker">TRANSJAKARTA • INDONESIA</div><h1>JALANAN<br><span>JAKARTA.</span></h1><p class="desc">Kota tidak pernah benar-benar lengang. Hadapi kemacetan, jaga ritme perjalanan, dan bawa penumpang sampai tujuan.</p><div class="actions"><button class="btn primary" id="play">▶ &nbsp; MULAI</button><button class="btn" data-panel="routes">LIHAT RUTE</button></div><nav><button data-panel="routes">RUTE</button><button data-panel="garage">ARMADA</button><button data-panel="settings">PENGATURAN</button><button data-panel="about">TENTANG</button></nav></main>
-<footer><div class="foot-left"><span class="tag">BUILD 0.2</span><span>EARLY DEVELOPMENT</span></div><div class="foot-right">JAKARTA • INDONESIA</div></footer>
-<div class="panel" id="panel"><div class="panel-card"><button class="close" id="close">×</button><div class="kicker">GAME-TJ / 0.2</div><h2 id="panel-title">Rute</h2><div id="panel-body"></div></div></div><div class="toast" id="toast">Mode landscape akan aktif jika perangkat dan browser mendukungnya.</div>
+<footer><div class="foot-left"><span class="tag">BUILD 0.3</span><span>DRIVING PROTOTYPE</span></div><div class="foot-right">JAKARTA • INDONESIA</div></footer>
+<div id="drive-ui">
+ <div class="hud-top">
+  <div class="hud-chip">GAME-TJ / KORIDOR 1<strong><span id="speed">0</span> <small style="font-size:9px;color:#c9c2b6">KM/J</small></strong></div>
+  <div class="hud-actions"><button class="hud-btn" id="camera-toggle">KAMERA: BELAKANG</button><button class="hud-btn" id="exit-drive">KELUAR</button></div>
+ </div>
+ <div id="drive-hint">WASD / TOMBOL LAYAR UNTUK MENGEMUDI</div>
+ <div class="hud-bottom">
+  <div class="drive-controls"><button class="drive-control" data-drive="left">◀<br>BELOK</button><button class="drive-control" data-drive="right">▶<br>BELOK</button></div>
+  <div class="drive-controls"><button class="drive-control brake" data-drive="brake">REM</button><button class="drive-control gas" data-drive="gas">GAS ▲</button></div>
+ </div>
+</div><div class="panel" id="panel"><div class="panel-card"><button class="close" id="close">×</button><div class="kicker">GAME-TJ / 0.2</div><h2 id="panel-title">Rute</h2><div id="panel-body"></div></div></div><div class="toast" id="toast">Mode landscape akan aktif jika perangkat dan browser mendukungnya.</div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const root=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color(0xc2a991);scene.fog=new THREE.Fog(0xc2a991,52,165);
@@ -78,10 +107,49 @@ const bus=new THREE.Group();const lower=new THREE.Mesh(new THREE.BoxGeometry(3.0
 const traffic=[];const palette=[0xd8d2c5,0x777f82,0x9a4536,0x242727,0xb9a16f,0x52616a];
 for(let i=0;i<22;i++){let lane=i%4,side=lane<2?-1:1,x=side*(2.7+(lane%2)*2.8),v=makeVehicle(palette[i%palette.length],i%5===0?1.9:1.55,i%5===0?1.55:1.15,i%5===0?4.2:3);v.position.set(x,0,-90+i*8.3);v.rotation.y=side===1?Math.PI:0;scene.add(v);traffic.push({v,speed:.035+(i%4)*.012,dir:i%2?1:-1})}
 for(let i=0;i<12;i++){let m=makeVehicle(i%3===0?0xb94d37:0x292c2b,.62,.72,1.35);m.scale.set(.75,.75,.75);m.position.set(i%2?4.5:-4.5,0,-83+i*14);scene.add(m);traffic.push({v:m,speed:.07+(i%3)*.018,dir:i%2?1:-1})}
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();bus.position.y=Math.sin(t*1.1)*.012;bus.rotation.y=-.12+Math.sin(t*.19)*.012;for(const c of traffic){c.v.position.z+=c.speed*c.dir;if(c.v.position.z>105)c.v.position.z=-105;if(c.v.position.z< -105)c.v.position.z=105}camera.position.x=17+Math.sin(t*.09)*.45;camera.lookAt(0,3,-5);renderer.render(scene,camera)}animate();
-function resize(){camera.aspect=innerWidth/innerHeight;if(innerWidth>innerHeight){camera.position.set(17,10,23);camera.fov=43}else{camera.position.set(19,13,27);camera.fov=48}camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))}addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));
+
+// Playable driving prototype
+const game={active:false,speed:0,steer:0,gas:false,brake:false,left:false,right:false,cameraMode:0,collided:false};
+const speedReadout=document.querySelector('#speed'),cameraToggle=document.querySelector('#camera-toggle');
+const dashboard=new THREE.Group();
+const dash=new THREE.Mesh(new THREE.BoxGeometry(2.7,.42,.62),mat(0x252725,.55));dash.position.set(0,1.92,4.35);dashboard.add(dash);
+const wheelRing=new THREE.Mesh(new THREE.TorusGeometry(.39,.055,8,24),mat(0x171918,.45));wheelRing.position.set(0,2.25,3.95);wheelRing.rotation.x=.28;dashboard.add(wheelRing);
+const wheelHub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.12,12),mat(0x555650));wheelHub.rotation.x=Math.PI/2;wheelHub.position.set(0,2.25,3.95);dashboard.add(wheelHub);
+const dashScreen=new THREE.Mesh(new THREE.BoxGeometry(.72,.2,.025),mat(0x9a593d,.35));dashScreen.position.set(0,2.19,4.02);dashboard.add(dashScreen);bus.add(dashboard);
+const held={gas:false,brake:false,left:false,right:false};
+function setDrive(key,on){held[key]=on;document.querySelectorAll('[data-drive="'+key+'"]').forEach(b=>b.classList.toggle('active',on))}
+document.querySelectorAll('[data-drive]').forEach(b=>{const k=b.dataset.drive;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);setDrive(k,true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>setDrive(k,false)))});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','arrowup'].includes(k))setDrive('gas',true);if(['s','arrowdown',' '].includes(k))setDrive('brake',true);if(['a','arrowleft'].includes(k))setDrive('left',true);if(['d','arrowright'].includes(k))setDrive('right',true)});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['w','arrowup'].includes(k))setDrive('gas',false);if(['s','arrowdown',' '].includes(k))setDrive('brake',false);if(['a','arrowleft'].includes(k))setDrive('left',false);if(['d','arrowright'].includes(k))setDrive('right',false)});
+function setCameraMode(){game.cameraMode=(game.cameraMode+1)%2;cameraToggle.textContent=game.cameraMode===0?'KAMERA: BELAKANG':'KAMERA: KABIN';showToast(game.cameraMode===0?'Kamera belakang':'Kamera kabin')}
+cameraToggle.onclick=setCameraMode;
+function startDriving(){game.active=true;game.speed=0;bus.position.set(0,0,-20);bus.rotation.set(0,0,0);document.body.classList.add('driving');document.querySelector('#drive-hint').textContent='GAS UNTUK JALAN • REM UNTUK BERHENTI';cameraToggle.textContent='KAMERA: BELAKANG';game.cameraMode=0;resize()}
+function stopDriving(){game.active=false;game.speed=0;document.body.classList.remove('driving');for(const k of Object.keys(held))setDrive(k,false);resize()}
+document.querySelector('#play').onclick=startDriving;document.querySelector('#exit-drive').onclick=stopDriving;
+function updateDrive(dt){
+ const accel=held.gas?7.5:0,braking=held.brake?13:0;
+ game.speed=Math.max(0,Math.min(19,game.speed+accel*dt-braking*dt-(held.gas?0:2.1*dt)));
+ const steerInput=(held.left?1:0)-(held.right?1:0);
+ if(game.speed>.15){bus.rotation.y+=(steerInput*0.82*dt)*(Math.min(game.speed/5,1));const forward=new THREE.Vector3(0,0,1).applyQuaternion(bus.quaternion);bus.position.addScaledVector(forward,game.speed*dt)}
+ bus.position.x=Math.max(-7.2,Math.min(7.2,bus.position.x));
+ // Simple traffic contact: slow the bus if it reaches another vehicle.
+ game.collided=false;
+ for(const c of traffic){const dx=Math.abs(c.v.position.x-bus.position.x),dz=Math.abs(c.v.position.z-bus.position.z);if(dx<2.1&&dz<5.4){game.speed=Math.min(game.speed,2.2);game.collided=true}}
+ speedReadout.textContent=Math.round(game.speed*3.6);
+}
+function updateCamera(dt){
+ const desired=new THREE.Vector3(),look=new THREE.Vector3();
+ if(game.cameraMode===0){bus.localToWorld(desired.set(0,7.2,-15.5));bus.localToWorld(look.set(0,2.4,13));camera.fov=66}
+ else{bus.localToWorld(desired.set(0,2.92,3.72));bus.localToWorld(look.set(0,2.75,28));camera.fov=76}
+ camera.position.lerp(desired,1-Math.exp(-5.5*dt));camera.lookAt(look);camera.updateProjectionMatrix();
+}
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
+ for(const c of traffic){c.v.position.z+=c.speed*c.dir*(game.active?1.6:1);if(c.v.position.z>105)c.v.position.z=-105;if(c.v.position.z< -105)c.v.position.z=105}
+ if(game.active){updateDrive(dt);updateCamera(dt)}else{bus.position.y=Math.sin(t*1.1)*.012;bus.rotation.y=-.12+Math.sin(t*.19)*.012;camera.position.x=17+Math.sin(t*.09)*.45;camera.lookAt(0,3,-5)}
+ renderer.render(scene,camera)}animate();
+function resize(){camera.aspect=innerWidth/innerHeight;if(typeof game==='undefined'||!game.active){if(innerWidth>innerHeight){camera.position.set(17,10,23);camera.fov=43}else{camera.position.set(19,13,27);camera.fov=48}}camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))}addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));
 let landscapeMode=false;const rotateButton=document.querySelector('#rotate'),rotateLabel=document.querySelector('#rotate-label');rotateButton.onclick=async()=>{if(!landscapeMode){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape');landscapeMode=true;rotateLabel.textContent='KEMBALI POTRET';rotateButton.querySelector('.symbol').textContent='↙';showToast('Mode landscape aktif. Tekan tombol ini lagi untuk kembali.')}catch(e){showToast('Putar HP ke samping. Tombol ini tetap tersedia untuk keluar dari mode layar penuh.')}}else{try{if(screen.orientation?.unlock)screen.orientation.unlock();if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch(e){}landscapeMode=false;rotateLabel.textContent='MODE LANDSCAPE';rotateButton.querySelector('.symbol').textContent='↗';showToast('Mode dikembalikan. Aktifkan putar otomatis lalu tegakkan HP.')}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&landscapeMode){if(screen.orientation?.unlock)screen.orientation.unlock();landscapeMode=false;rotateLabel.textContent='MODE LANDSCAPE';rotateButton.querySelector('.symbol').textContent='↗'}resize()});
 function showToast(s){let t=document.querySelector('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-const panel=document.querySelector('#panel'),title=document.querySelector('#panel-title'),body=document.querySelector('#panel-body');const data={routes:['Daftar koridor','<div class="route">Koridor 1 · Blok M — Kota <b>COMING SOON</b></div><div class="route">Koridor 9 · Pinang Ranti — Pluit <b>COMING SOON</b></div><div class="route">Koridor 13 · Ciledug — Tendean <b>COMING SOON</b></div>'],garage:['Armada','<div class="route">Bus tunggal <b>COMING SOON</b></div><div class="route">Bus gandeng <b>COMING SOON</b></div><div class="route">Bus listrik <b>COMING SOON</b></div>'],settings:['Pengaturan','<p>Pengaturan grafis dan kontrol akan hadir bersama mode mengemudi. Tampilan 3D saat ini disetel untuk menjaga performa ponsel.</p>'],about:['Tentang Game','<p>GAME-TJ adalah proyek simulator bus TransJakarta dengan latar jalanan Jakarta. Versi ini adalah pembaruan visual menu; sistem mengemudi sedang dikembangkan.</p>']};function openPanel(k){title.textContent=data[k][0];body.innerHTML=data[k][1];panel.classList.add('show')}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));document.querySelector('#close').onclick=()=>panel.classList.remove('show');panel.onclick=e=>{if(e.target===panel)panel.classList.remove('show')};document.querySelector('#play').onclick=()=>showToast('Gameplay mengemudi sedang dalam pengembangan.');
+const panel=document.querySelector('#panel'),title=document.querySelector('#panel-title'),body=document.querySelector('#panel-body');const data={routes:['Daftar koridor','<div class="route">Koridor 1 · Blok M — Kota <b>COMING SOON</b></div><div class="route">Koridor 9 · Pinang Ranti — Pluit <b>COMING SOON</b></div><div class="route">Koridor 13 · Ciledug — Tendean <b>COMING SOON</b></div>'],garage:['Armada','<div class="route">Bus tunggal <b>COMING SOON</b></div><div class="route">Bus gandeng <b>COMING SOON</b></div><div class="route">Bus listrik <b>COMING SOON</b></div>'],settings:['Pengaturan','<p>Pengaturan grafis dan kontrol akan hadir bersama mode mengemudi. Tampilan 3D saat ini disetel untuk menjaga performa ponsel.</p>'],about:['Tentang Game','<p>GAME-TJ adalah proyek simulator bus TransJakarta dengan latar jalanan Jakarta. Versi ini sudah memiliki prototipe mengemudi dengan kamera kabin dan kamera belakang.</p>']};function openPanel(k){title.textContent=data[k][0];body.innerHTML=data[k][1];panel.classList.add('show')}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));document.querySelector('#close').onclick=()=>panel.classList.remove('show');panel.onclick=e=>{if(e.target===panel)panel.classList.remove('show')};
 </script>
 </body></html>
