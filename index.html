@@ -31,9 +31,34 @@ for(let s of [-1,1])for(let i=0;i<70;i++){let z=-305+i*8.8;let w=5+Math.random()
 for(let s of [-1,1])for(let i=0;i<44;i++){let z=-290+i*14;let trunk= new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,2.8,7),mat(0x574332));trunk.position.set(s*11.2,1.4,z);scene.add(trunk);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(0x426b48));crown.position.set(s*11.2,3.35,z);scene.add(crown)}
 function sign(text,x,z,color=0x267b50){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#'+color.toString(16).padStart(6,'0');ctx.fillRect(0,0,512,128);ctx.fillStyle='white';ctx.font='bold 52px Arial';ctx.textAlign='center';ctx.fillText(text,256,82);const tex=new THREE.CanvasTexture(c);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(7,1.8),new THREE.MeshBasicMaterial({map:tex}));mesh.position.set(x,5,z);mesh.rotation.y=x>0?-Math.PI/2:Math.PI/2;scene.add(mesh)}
 sign('JL. SUDIRMAN',-9,-35);sign('THAMRIN',9,55);sign('MENTENG',-9,145);sign('KUNINGAN',9,235);sign('SETIABUDI',-9,285);
-function makeBike(){const g=new THREE.Group();const wheelMat=mat(0x151716,.95),rubber=new THREE.Mesh(new THREE.TorusGeometry(.43,.12,8,16),wheelMat);rubber.rotation.y=Math.PI/2;rubber.position.set(0,.48,-.85);g.add(rubber);const front=new THREE.Mesh(new THREE.TorusGeometry(.43,.12,8,16),wheelMat);front.rotation.y=Math.PI/2;front.position.set(0,.48,.92);g.add(front);const frame=mat(0x287b49,.45,.25);box(.16,.22,1.45,frame,0,.85,0,g);box(.55,.22,.58,dark,0,1.13,-.15,g);box(.42,.25,.36,mat(0x2e8c50),0,1.28,.55,g);const fork=box(.09,.75,.1,mat(0x9b9c96,.35,.7),0,.83,.82,g);fork.rotation.x=-.18;const seat=box(.48,.13,.58,dark,0,1.4,-.48,g);seat.rotation.x=-.08;const rider=new THREE.Group();const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.58,4,8),mat(0x2d7549));torso.position.y=2.02;rider.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.24,12,10),mat(0xb77c59));head.position.set(0,2.52,.08);rider.add(head);const helmet=new THREE.Mesh(new THREE.SphereGeometry(.28,12,8,0,Math.PI*2,0,Math.PI*.55),mat(0x252b29,.3));helmet.position.set(0,2.62,.08);rider.add(helmet);for(let s of [-1,1]){let arm=box(.13,.55,.13,mat(0xb77c59),s*.29,1.95,.48,rider);arm.rotation.x=-.65;let leg=box(.17,.55,.17,dark,s*.18,1.48,-.15,rider);leg.rotation.x=.2}g.add(rider);const boxBag=new THREE.Mesh(new THREE.BoxGeometry(.7,.68,.55),mat(0x218c45,.65));boxBag.position.set(0,1.78,-.72);g.add(boxBag);box(.5,.12,.03,mat(0xffffff),0,1.85,-1.01,g);return g}
+function makeBike(){
+ const g=new THREE.Group(),rubber=mat(0x111312,.98),rim=mat(0xaeb5b0,.3,.82),paint=mat(0x168447,.34,.28),black=mat(0x202522,.5),chrome=mat(0xb6beb9,.28,.8),skin=mat(0xb77c59);
+ function wheel(z){const tire=new THREE.Mesh(new THREE.TorusGeometry(.43,.115,10,24),rubber);tire.rotation.y=Math.PI/2;tire.position.set(0,.48,z);g.add(tire);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.13,18),rim);hub.rotation.z=Math.PI/2;hub.position.set(0,.48,z);g.add(hub);for(let i=0;i<8;i++){const spoke=box(.025,.34,.025,chrome,0,.48,z,g);spoke.rotation.z=i*Math.PI/4}}
+ wheel(-.91);wheel(.96);
+ box(.12,.13,1.55,chrome,0,.83,0,g);box(.42,.3,.72,paint,0,1.05,-.05,g);
+ box(.48,.16,.62,black,0,1.37,-.48,g);box(.4,.3,.36,paint,0,1.38,.53,g);
+ box(.22,.35,.18,mat(0xf4e8b9,.25),0,1.48,.72,g);box(.62,.08,.12,chrome,0,1.78,.6,g);
+ box(.7,.07,.07,black,0,1.67,.45,g);
+ for(const s of [-1,1]){const mirror=box(.045,.28,.045,chrome,s*.31,1.84,.42,g);mirror.rotation.z=s*.3;const fork=box(.075,.78,.08,chrome,s*.13,.83,.82,g);fork.rotation.x=-.12;box(.1,.16,.16,mat(0xe5d8b4),s*.22,1.1,.79,g)}
+ box(.58,.16,.62,black,0,1.48,-.56,g);box(.56,.12,.65,paint,0,1.62,-.72,g);box(.48,.11,.13,mat(0xe7e1d0),0,1.68,-1.06,g);
+ const rider=new THREE.Group(),torso=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.58,5,10),mat(0x167847));torso.position.set(0,2.02,-.05);rider.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.235,16,12),skin);head.position.set(0,2.48,.08);rider.add(head);
+ const helmet=new THREE.Mesh(new THREE.SphereGeometry(.29,16,12),mat(0x202624,.28));helmet.scale.set(1,1.03,1.08);helmet.position.set(0,2.59,.08);rider.add(helmet);
+ const visor=new THREE.Mesh(new THREE.BoxGeometry(.34,.09,.25),mat(0x263b3e,.18,.25));visor.position.set(0,2.55,.29);rider.add(visor);
+ for(const s of [-1,1]){const arm=box(.15,.56,.16,skin,s*.28,1.98,.4,rider);arm.rotation.x=-.58;arm.rotation.z=s*.16;const leg=box(.18,.58,.2,black,s*.18,1.48,-.25,rider);leg.rotation.x=.18}
+ g.add(rider);
+ const bag=new THREE.Group();box(.82,.76,.68,mat(0x168a45,.55),0,1.85,0,bag);box(.84,.1,.7,mat(0x0c542d),0,2.25,0,bag);box(.54,.14,.03,mat(0xf5f0df),0,1.9,.35,bag);bag.position.set(0,0,-.92);g.add(bag);
+ box(.11,.2,.12,mat(0xe5e0c7),-.24,.62,.98,g);box(.11,.2,.12,mat(0xe5e0c7),.24,.62,.98,g);
+ return g
+}
 const bike=makeBike();bike.position.set(0,0,-92);scene.add(bike);
-function car(color=0xc8c5b9){const g=new THREE.Group();box(1.65,.8,3.3,mat(color,.55),0,.65,0,g);box(1.4,.65,1.65,glass,0,1.28,-.15,g);for(let x of [-.7,.7])for(let z of [-1,1]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.14,12),dark);w.rotation.z=Math.PI/2;w.position.set(x,.32,z);g.add(w)}return g}
+function car(color=0xc8c5b9){const g=new THREE.Group(),bodyMat=mat(color,.38,.18),trim=mat(0x202321,.48),lamp=mat(0xf2e8c7,.22),width=1.72,length=3.75;
+ box(width,.62,length,bodyMat,0,.72,0,g);box(width*.9,.16,length*.7,bodyMat,0,1.08,-.05,g);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(width*.82,.72,length*.48),glass);cabin.position.set(0,1.48,-.15);g.add(cabin);
+ box(width*.94,.12,length*.22,bodyMat,0,1.16,.85,g);box(width*.96,.12,length*.18,bodyMat,0,1.16,-1.25,g);
+ for(const x of [-width*.49,width*.49])for(const z of [-length*.31,length*.31]){const tire=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.19,16),dark);tire.rotation.z=Math.PI/2;tire.position.set(x,.38,z);g.add(tire);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.2,12),rim);hub.rotation.z=Math.PI/2;hub.position.set(x*1.01,.38,z);g.add(hub)}
+ for(const x of [-.55,.55]){box(.28,.16,.04,lamp,x,.78,length/2+.015,g);box(.28,.15,.04,mat(0xc33d2d),x,.78,-length/2-.015,g)}
+ box(.38,.12,.08,trim,0,.65,length/2+.05,g);box(.38,.12,.08,trim,0,.65,-length/2-.05,g);return g}
 const traffic=[];for(let i=0;i<19;i++){let v=car([0xd4d0c4,0x9c4938,0x3b4445,0xb5a57e,0xeeeeeb][i%5]);let lane=i%3-1;v.position.set(lane*4.7,.02,-130+i*13);scene.add(v);traffic.push({v,lane,speed:3+(i%4)*.65})}
 function scooter(){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(.65,.72,1.35),mat(0x292d2b));body.position.y=.65;g.add(body);for(let z of [-.55,.55]){let w=new THREE.Mesh(new THREE.TorusGeometry(.28,.09,7,14),dark);w.rotation.y=Math.PI/2;w.position.set(0,.3,z);g.add(w)}return g}
 for(let i=0;i<12;i++){let v=scooter();v.position.set(i%2?3.2:-3.2,.02,-120+i*19);scene.add(v);traffic.push({v,lane:i%2?1:-1,speed:4.5+(i%3)})}
