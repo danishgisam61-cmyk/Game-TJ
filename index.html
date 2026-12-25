@@ -1,155 +1,67 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171717">
-<title>GAME-TJ — Jakarta Bus Simulator</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#151513"><title>OJOL JAKARTA — Food Delivery Simulator</title>
 <style>
-:root{--ink:#171716;--paper:#e9e4d9;--muted:#aaa69d;--orange:#f0643d;--line:#ffffff30}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif}button{font:inherit}
-#scene{position:fixed;inset:0;background:#777}#scene canvas{display:block;width:100%;height:100%}
-.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 40%,rgba(238,139,87,.15),transparent 42%),linear-gradient(90deg,rgba(18,17,16,.98) 0%,rgba(18,17,16,.88) 30%,rgba(18,17,16,.38) 62%,rgba(18,17,16,.08) 100%),linear-gradient(0deg,rgba(17,17,16,.68),transparent 43%,rgba(17,17,16,.18))}
-header{position:fixed;z-index:2;top:0;left:0;right:0;padding:22px 4.5vw;display:flex;justify-content:flex-start;align-items:center;border-bottom:1px solid #ffffff18}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.16em;font-size:14px}.mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid #ffffff75;color:var(--orange);font-weight:900;font-size:13px;transform:skew(-7deg)}
-.meta{display:none}.orientation-toggle{position:fixed;z-index:7;top:18px;right:20px;border:1px solid #ffffff55;background:rgba(24,23,21,.72);backdrop-filter:blur(12px);color:#f1ece2;padding:11px 14px;font-size:9px;font-weight:800;letter-spacing:.13em;cursor:pointer;box-shadow:0 8px 28px #0005;transition:.2s}.orientation-toggle:active{transform:scale(.96)}.orientation-toggle .symbol{color:var(--orange);margin-right:7px}
-main{position:fixed;z-index:2;left:9vw;top:51%;transform:translateY(-43%);width:min(470px,78vw)}
-.kicker{font-size:10px;letter-spacing:.27em;color:var(--orange);font-weight:800;margin-bottom:20px}
-h1{font-size:clamp(54px,8vw,100px);line-height:.83;letter-spacing:-.085em;margin:0;font-weight:900}h1 span{display:block;color:var(--orange)}
-.desc{font-size:13px;line-height:1.8;color:#c5c0b5;max-width:345px;margin:25px 0 27px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);padding:15px 21px;min-height:48px;background:#ffffff0c;color:var(--paper);font-size:10px;font-weight:800;letter-spacing:.16em;cursor:pointer;transition:background .2s,transform .2s}.btn:hover{transform:translateY(-2px);background:#ffffff20}.btn.primary{background:var(--orange);border-color:var(--orange);color:#171716}.btn.primary:hover{background:#f0785c}
-nav{display:flex;gap:25px;margin-top:34px;flex-wrap:wrap}nav button{border:0;background:none;padding:7px 0;color:#bdb8ad;font-size:9px;letter-spacing:.2em;font-weight:800;cursor:pointer}nav button:hover{color:var(--orange)}
-footer{position:fixed;z-index:2;bottom:22px;left:4.5vw;right:4.5vw;display:flex;justify-content:space-between;align-items:center;color:#b1aca2;font-size:9px;letter-spacing:.18em;text-transform:uppercase}.foot-left{display:flex;align-items:center;gap:12px}.tag{border:1px solid #ffffff40;padding:7px 9px;color:#eee9de}
-.panel{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:22px;background:#11110ff0;backdrop-filter:blur(12px)}.panel.show{display:grid}.panel-card{width:min(460px,100%);padding:30px;background:#242320;border:1px solid #ffffff2b}.panel-card h2{font-size:27px;margin:0 0 12px}.panel-card p{color:#c3beb4;font-size:13px;line-height:1.7}.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}.route{padding:14px 0;border-top:1px solid #ffffff25;display:flex;justify-content:space-between;color:#eee9de;font-size:12px}.route b{color:var(--orange);font-size:9px;letter-spacing:.15em}
-.toast{position:fixed;z-index:8;bottom:70px;left:50%;transform:translateX(-50%);background:#eee9de;color:#171716;padding:12px 17px;font-size:11px;font-weight:800;letter-spacing:.05em;opacity:0;transition:opacity .2s;white-space:nowrap}.toast.show{opacity:1}
-@media (orientation:landscape) and (max-height:650px){
-.orientation-toggle{top:9px;right:12px;padding:8px 11px;font-size:8px}header{padding-right:190px}
-header{padding:9px 3.5vw;height:48px;border-bottom:1px solid #ffffff22}.brand{font-size:11px;gap:8px}.mark{width:27px;height:27px;font-size:10px}.meta{font-size:8px;letter-spacing:.14em}
-main{left:5vw;top:53%;transform:translateY(-50%);width:min(46vw,430px);max-height:calc(100dvh - 78px);overflow:visible}
-.kicker{font-size:8px;margin-bottom:10px;letter-spacing:.2em}
-h1{font-size:clamp(39px,7.2vw,65px);line-height:.82;letter-spacing:-.075em}
-.desc{font-size:10px;line-height:1.5;max-width:290px;margin:13px 0 14px}
-.actions{gap:8px;align-items:center}.btn{min-height:35px;padding:9px 13px;font-size:8px;letter-spacing:.12em}.btn.primary{min-width:112px}
-nav{margin-top:14px;gap:17px;flex-wrap:nowrap}nav button{font-size:8px;letter-spacing:.12em;white-space:nowrap}
-footer{bottom:8px;left:3.5vw;right:3.5vw;font-size:7px}.tag{padding:5px 7px}
-.vignette{background:linear-gradient(90deg,rgba(17,17,16,.98) 0%,rgba(17,17,16,.88) 29%,rgba(17,17,16,.18) 66%,rgba(17,17,16,.02) 100%),linear-gradient(0deg,rgba(17,17,16,.45),transparent 42%)}
-}
-@media (orientation:landscape) and (max-height:430px){
-.orientation-toggle{top:6px;right:9px;padding:6px 9px;font-size:7px}header{padding-right:150px}
-header{height:42px;padding:6px 3vw}main{top:52%;width:45vw}h1{font-size:clamp(34px,6.6vw,53px)}.desc{margin:9px 0 10px;font-size:9px;max-width:250px}.kicker{margin-bottom:7px}.btn{min-height:31px;padding:7px 10px}nav{margin-top:8px;gap:14px}nav button{font-size:7px}footer{bottom:5px}
-}
-@media (orientation:landscape) and (max-width:740px){
-main{left:4vw;width:48vw}h1{font-size:clamp(35px,7vw,54px)}.desc{max-width:230px}nav{gap:11px}
-}
-@media (orientation:portrait) and (max-width:700px){header{padding:17px 20px}.orientation-toggle{top:14px;right:14px;padding:9px 10px;font-size:8px}.meta{font-size:8px;letter-spacing:.13em}main{left:24px;top:47%;width:calc(100vw - 48px)}h1{font-size:clamp(58px,15vw,82px)}.desc{font-size:12px;max-width:290px;margin:17px 0 20px}.kicker{margin-bottom:15px}nav{gap:18px;margin-top:22px}footer{left:20px;right:20px;bottom:14px;font-size:8px}.foot-right{display:none}.vignette{background:linear-gradient(90deg,rgba(17,17,16,.94),rgba(17,17,16,.48)),linear-gradient(0deg,rgba(17,17,16,.8),transparent 50%)}}
-@media (max-width:370px){h1{font-size:53px}.desc{max-width:255px}.btn{padding:13px 15px}}
-
-/* Driving HUD */
-#drive-ui{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;color:#f2eee5}
-body.driving header,body.driving main,body.driving footer,body.driving .orientation-toggle{display:none}
-body.driving #drive-ui{display:block}
-.hud-top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.hud-chip{background:#171716c9;border:1px solid #ffffff40;backdrop-filter:blur(10px);padding:9px 12px;font-size:9px;letter-spacing:.12em;font-weight:800}
-.hud-chip strong{color:var(--orange);font-size:17px;display:block;margin-top:4px;letter-spacing:0}
-.hud-actions{display:flex;gap:7px;pointer-events:auto}
-.hud-btn,.drive-control{border:1px solid #ffffff55;background:#191917d9;color:#f2eee5;padding:10px 12px;font-size:9px;font-weight:900;letter-spacing:.1em;backdrop-filter:blur(10px);cursor:pointer;touch-action:none}
-.hud-btn:active,.drive-control:active,.drive-control.active{background:var(--orange);color:#171716}
-.hud-bottom{position:absolute;left:16px;right:16px;bottom:15px;display:flex;justify-content:space-between;align-items:flex-end}
-.drive-controls{display:flex;gap:9px;align-items:flex-end;pointer-events:auto}
-.drive-control{min-width:72px;min-height:68px;font-size:11px;border-radius:12px;box-shadow:0 7px 22px #0008;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.drive-control.gas{min-width:88px;min-height:82px;background:#d95b3d;color:#171716;border-color:#f0785c;font-size:12px}
-.drive-control.brake{min-width:76px;min-height:70px}.drive-control.reverse{min-width:64px;min-height:58px;background:#34332f}
-#drive-hint{position:absolute;left:50%;top:82px;transform:translateX(-50%);padding:8px 12px;background:#171716b8;color:#eee;font-size:9px;letter-spacing:.08em;white-space:nowrap}
-body.driving .vignette{display:none}
-@media (orientation:portrait){.hud-top{top:8px;left:8px;right:8px}.hud-bottom{left:8px;right:8px;bottom:8px}.drive-control{min-width:54px;min-height:58px;padding:8px;font-size:9px;border-radius:10px}.drive-control.gas{min-width:68px;min-height:70px}.drive-control.brake{min-width:58px;min-height:60px}.drive-control.reverse{min-width:52px;min-height:52px}.hud-chip{padding:7px 9px;font-size:8px}#drive-hint{top:68px;font-size:8px}}
-</style>
-</head>
-<body>
-<div id="scene"></div><div class="vignette"></div>
-<header><div class="brand"><div class="mark">TJ</div><span>GAME—TJ</span></div></header><button class="orientation-toggle" id="rotate"><span class="symbol">↗</span><span id="rotate-label">MODE LANDSCAPE</span></button>
-<main><div class="kicker">TRANSJAKARTA • INDONESIA</div><h1>JALANAN<br><span>JAKARTA.</span></h1><p class="desc">Kota tidak pernah benar-benar lengang. Hadapi kemacetan, jaga ritme perjalanan, dan bawa penumpang sampai tujuan.</p><div class="actions"><button class="btn primary" id="play">▶ &nbsp; MULAI</button><button class="btn" data-panel="routes">LIHAT RUTE</button></div><nav><button data-panel="routes">RUTE</button><button data-panel="garage">ARMADA</button><button data-panel="settings">PENGATURAN</button><button data-panel="about">TENTANG</button></nav></main>
-<footer><div class="foot-left"><span class="tag">BUILD 0.3</span><span>DRIVING PROTOTYPE</span></div><div class="foot-right">JAKARTA • INDONESIA</div></footer>
-<div id="drive-ui">
- <div class="hud-top">
-  <div class="hud-chip">GAME-TJ / KORIDOR 1<strong><span id="speed">0</span> <small style="font-size:9px;color:#c9c2b6">KM/J</small></strong></div>
-  <div class="hud-actions"><button class="hud-btn" id="camera-toggle">KAMERA: BELAKANG</button><button class="hud-btn" id="exit-drive">KELUAR</button></div>
- </div>
- <div id="drive-hint">WASD / TOMBOL LAYAR UNTUK MENGEMUDI</div>
- <div class="hud-bottom">
-  <div class="drive-controls"><button class="drive-control" data-drive="left">◀<br>BELOK</button><button class="drive-control" data-drive="right">▶<br>BELOK</button></div>
-  <div class="drive-controls"><button class="drive-control reverse" data-drive="reverse">▼<br>MUNDUR</button><button class="drive-control brake" data-drive="brake">■<br>REM</button><button class="drive-control gas" data-drive="gas">▲<br>GAS</button></div>
- </div>
-</div><div class="panel" id="panel"><div class="panel-card"><button class="close" id="close">×</button><div class="kicker">GAME-TJ / 0.2</div><h2 id="panel-title">Rute</h2><div id="panel-body"></div></div></div><div class="toast" id="toast">Mode landscape akan aktif jika perangkat dan browser mendukungnya.</div>
+:root{--bg:#171714;--paper:#f1eadc;--orange:#f0643d;--green:#78bd62}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--paper);font-family:Arial,sans-serif;touch-action:none}button{font:inherit}#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+header{position:fixed;z-index:3;top:0;left:0;right:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.brand{font-weight:900;letter-spacing:.13em;font-size:13px;text-shadow:0 2px 8px #000}.brand b{color:var(--green)}.pill{background:#171714d9;border:1px solid #ffffff35;padding:9px 12px;border-radius:8px;font-size:10px;letter-spacing:.08em}
+main{position:fixed;z-index:3;left:7vw;top:49%;transform:translateY(-45%);width:min(490px,85vw)}.kicker{color:var(--green);font-weight:900;font-size:10px;letter-spacing:.22em;margin-bottom:15px}h1{font-size:clamp(55px,10vw,100px);line-height:.82;letter-spacing:-.08em;margin:0;font-weight:1000}h1 span{color:var(--green)}.desc{max-width:370px;color:#d1cabb;font-size:13px;line-height:1.7;margin:22px 0}.btn{border:0;background:#e9e2d4;color:#191916;padding:15px 22px;font-size:10px;letter-spacing:.15em;font-weight:900;cursor:pointer;border-radius:6px}.btn.primary{background:var(--green);color:#10140e}.sub{display:block;color:#c8c0b2;font-size:9px;letter-spacing:.15em;margin-top:17px}
+#hud{display:none;position:fixed;inset:0;z-index:4;pointer-events:none}body.playing #hud{display:block}body.playing main,body.playing header{display:none}.toprow{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.hudbox{background:#171714dc;border:1px solid #ffffff35;padding:9px 11px;border-radius:9px;font-size:9px;letter-spacing:.08em;backdrop-filter:blur(8px)}.hudbox strong{display:block;font-size:18px;color:var(--green);margin-top:3px}.right{display:flex;gap:6px;pointer-events:auto}.hudbtn{background:#171714e8;color:#fff;border:1px solid #ffffff55;padding:10px;border-radius:8px;font-size:9px;font-weight:900}.mission{position:absolute;top:76px;left:50%;transform:translateX(-50%);background:#171714e8;border:1px solid #ffffff35;border-radius:10px;padding:10px 14px;min-width:min(330px,86vw);text-align:center;font-size:10px;line-height:1.5}.mission b{color:var(--green)}.bottom{position:absolute;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.controls{display:flex;gap:7px;pointer-events:auto}.ctrl{width:58px;height:58px;border:1px solid #ffffff60;border-radius:13px;background:#171714d9;color:#fff;font-size:10px;font-weight:900;touch-action:none;user-select:none}.ctrl.big{width:72px;height:72px;background:#5b9f48;color:#10140e;border:0}.ctrl.brake{background:#9a4937}.ctrl.active{filter:brightness(1.35);transform:scale(.96)}.maptag{position:absolute;right:10px;top:130px;background:#171714dc;padding:8px 11px;border-radius:7px;font-size:9px;letter-spacing:.1em}.toast{position:fixed;z-index:8;left:50%;bottom:100px;transform:translateX(-50%);background:#eee8dc;color:#171714;padding:11px 15px;border-radius:8px;font-size:11px;font-weight:900;display:none;white-space:nowrap}.toast.show{display:block}
+.panel{position:fixed;inset:0;z-index:7;display:none;place-items:center;background:#10100fee;padding:20px}.panel.show{display:grid}.card{max-width:420px;width:100%;padding:25px;background:#252520;border:1px solid #ffffff33;border-radius:12px}.card h2{margin:0 0 10px}.card p{color:#ccc4b6;font-size:13px;line-height:1.7}.card button{margin-top:10px}
+@media(orientation:landscape) and (max-height:520px){.mission{top:62px;left:50%;font-size:9px;padding:7px 10px}.ctrl{width:54px;height:54px}.ctrl.big{width:64px;height:64px}.bottom{bottom:7px}.toprow{top:7px}.maptag{top:112px}}
+</style></head><body><div id="scene"></div>
+<header><div class="brand">JAKARTA <b>RIDE</b> / SIMULATOR</div><div class="pill">EARLY ACCESS • 0.4</div></header>
+<main><div class="kicker">OPEN CITY • FOOD DELIVERY</div><h1>GAS<br><span>ANTAR.</span></h1><p class="desc">Jadi driver ojol di jalanan Jakarta. Ambil pesanan, terobos padatnya lalu lintas dengan hati-hati, dan antar makanan sampai ke pelanggan.</p><button class="btn primary" id="start">▶ &nbsp; MULAI SHIFT</button><span class="sub">MAP PROTOTYPE • SUDIRMAN — THAMRIN — MENTENG</span></main>
+<div id="hud"><div class="toprow"><div class="hudbox">KECEPATAN<strong><span id="speed">0</span> KM/J</strong></div><div class="right"><button class="hudbtn" id="cam">KAMERA</button><button class="hudbtn" id="exit">KELUAR</button></div><div class="hudbox">SALDO<strong id="money">Rp0</strong></div></div><div class="mission" id="mission"><b>PESANAN BARU</b><br>Menuju restoran untuk mengambil makanan.</div><div class="maptag" id="area">JAKARTA PUSAT</div><div class="bottom"><div class="controls"><button class="ctrl" data-k="left">◀<br>KIRI</button><button class="ctrl" data-k="right">▶<br>KANAN</button></div><div class="controls"><button class="ctrl brake" data-k="brake">REM</button><button class="ctrl big" data-k="gas">▲<br>GAS</button></div></div></div>
+<div class="toast" id="toast"></div><div class="panel" id="panel"><div class="card"><h2 id="ptitle">Pesanan selesai!</h2><p id="pbody"></p><button class="btn primary" id="continue">LANJUTKAN</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const root=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color(0xc2a991);scene.fog=new THREE.Fog(0xc2a991,52,165);
-const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,260);camera.position.set(17,11,23);camera.lookAt(0,3,-5);
-const renderer=new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffe5cf,0x383a37,2.0));const sun=new THREE.DirectionalLight(0xffc995,3.0);sun.position.set(-18,28,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
-function mat(c,r=.85,m=0){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m})}
-function noiseTexture(base,grain=38){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,256,256);for(let i=0;i<8500;i++){let v=Math.random()*grain;x.fillStyle='rgba('+((v|0)+90)+','+((v|0)+90)+','+((v|0)+86)+','+(Math.random()*.13)+')';x.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*2,1+Math.random()*2)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t}
-const asphalt=new THREE.MeshStandardMaterial({map:noiseTexture('#30312f',70),roughness:1}),concrete=new THREE.MeshStandardMaterial({map:noiseTexture('#85837c',35),roughness:1}),buildingMats=[0xaaa69b,0x777c78,0x9b9183,0x555d5b,0xb6afa1].map(c=>mat(c,.92));
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260),mat(0x77766d));ground.rotation.x=-Math.PI/2;ground.position.y=-.25;scene.add(ground);
-const road=new THREE.Mesh(new THREE.PlaneGeometry(19,210),asphalt);road.rotation.x=-Math.PI/2;road.position.y=-.05;scene.add(road);
-for(const s of [-1,1]){let sidewalk=new THREE.Mesh(new THREE.PlaneGeometry(5,210),concrete);sidewalk.rotation.x=-Math.PI/2;sidewalk.position.set(s*12,.02,0);scene.add(sidewalk);let curb=new THREE.Mesh(new THREE.BoxGeometry(.28,.22,210),mat(0xb9b4a9));curb.position.set(s*9.65,.12,0);scene.add(curb);let edge=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,210),mat(0xe7dfca));edge.position.set(s*8.9,.03,0);scene.add(edge)}
-// worn lane paint and broken centre lines
-for(let z=-100;z<110;z+=9){let d=new THREE.Mesh(new THREE.BoxGeometry(.13,.018,4.1),mat(0xd6d0bd));d.position.set(0,.015,z);scene.add(d)}
-for(const x of [-5.9,5.9]){let l=new THREE.Mesh(new THREE.BoxGeometry(.09,.02,210),mat(0xaaa99e));l.position.set(x,.012,0);scene.add(l)}
-// city facades with subtle window grids
-function building(x,z,w,h,d,index){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),buildingMats[index%buildingMats.length]);body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);const cols=Math.max(2,Math.floor(w/1.45)),rows=Math.max(2,Math.floor(h/2.5));for(let yy=0;yy<rows;yy++)for(let xx=0;xx<cols;xx++){let win=new THREE.Mesh(new THREE.PlaneGeometry(.68,1.05),mat(index%3===0?0x566d70:0x394c50,.32,.22));win.position.set(-w/2+(xx+.5)*w/cols,1.35+yy*2.35,d/2+.012);g.add(win)}let roof=new THREE.Mesh(new THREE.BoxGeometry(w+.15,.25,d+.15),mat(0x514f49));roof.position.y=h+.12;g.add(roof);g.position.set(x,0,z);scene.add(g)}
-for(const side of [-1,1])for(let i=0;i<23;i++){let z=-98+i*9+(Math.random()-.5)*2,h=9+Math.random()*25,w=5+Math.random()*6,d=5+Math.random()*4;building(side*(15+Math.random()*7),z,w,h,d,i)}
-// street trees and trunks
-for(const s of [-1,1])for(let i=0;i<16;i++){let z=-88+i*12;let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.23,2.7,7),mat(0x554536));trunk.position.set(s*11.7,1.35,z);scene.add(trunk);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(i%2?0x59634e:0x68705a));crown.position.set(s*11.7,3.25,z);crown.scale.set(1,1.2,1);crown.castShadow=true;scene.add(crown)}
-function makeVehicle(color,w=1.8,h=1.3,l=3.6){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),mat(color,.48,.12));body.position.y=h/2+.45;body.castShadow=true;g.add(body);const glass=new THREE.Mesh(new THREE.BoxGeometry(w*.88,.72,l*.46),mat(0x26383a,.2,.18));glass.position.set(0,h+.78,-.08);g.add(glass);for(const x of [-w*.4,w*.4])for(const z of [-l*.32,l*.32]){let wheel=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.16,12),mat(0x171817));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.34,z);g.add(wheel)}return g}
-// articulated-looking TransJakarta bus with red-orange lower belt and dark window band
-const bus=new THREE.Group();const lower=new THREE.Mesh(new THREE.BoxGeometry(3.05,1.6,10.4),mat(0xd9d5ca,.42,.12));lower.position.y=1.45;lower.castShadow=true;bus.add(lower);const windows=new THREE.Mesh(new THREE.BoxGeometry(2.98,1.25,8.5),mat(0x26383a,.2,.22));windows.position.set(0,2.86,-.35);bus.add(windows);const roof=new THREE.Mesh(new THREE.BoxGeometry(3.02,.16,10.35),mat(0xbab7ad));roof.position.y=3.55;bus.add(roof);const belt=new THREE.Mesh(new THREE.BoxGeometry(3.08,.32,10.42),mat(0xd94f38,.48));belt.position.y=1.95;bus.add(belt);const frontGlass=new THREE.Mesh(new THREE.BoxGeometry(2.78,.82,.07),mat(0x17292b,.18,.18));frontGlass.position.set(0,2.9,5.23);bus.add(frontGlass);const destination=new THREE.Mesh(new THREE.BoxGeometry(1.4,.2,.05),mat(0xe5a04d));destination.position.set(0,3.42,5.27);bus.add(destination);for(const s of [-1,1]){for(let z=-3.8;z<=3.8;z+=1.35){let pane=new THREE.Mesh(new THREE.BoxGeometry(.025,.86,.95),mat(0x8c9993,.35,.1));pane.position.set(s*1.505,2.86,z);bus.add(pane)}for(let z of [-3.8,3.8]){let wheel=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.22,18),mat(0x171817));wheel.rotation.z=Math.PI/2;wheel.position.set(s*1.48,.5,z);bus.add(wheel)}}bus.position.set(1.2,0,4);bus.rotation.y=-.12;bus.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(bus);
-// surrounding mixed traffic: sedans, vans and motorcycles
-const traffic=[];const palette=[0xd8d2c5,0x777f82,0x9a4536,0x242727,0xb9a16f,0x52616a];
-for(let i=0;i<22;i++){let lane=i%4,side=lane<2?-1:1,x=side*(2.7+(lane%2)*2.8),v=makeVehicle(palette[i%palette.length],i%5===0?1.9:1.55,i%5===0?1.55:1.15,i%5===0?4.2:3);v.position.set(x,0,-90+i*8.3);v.rotation.y=side===1?Math.PI:0;scene.add(v);traffic.push({v,speed:.035+(i%4)*.012,dir:i%2?1:-1})}
-for(let i=0;i<12;i++){let m=makeVehicle(i%3===0?0xb94d37:0x292c2b,.62,.72,1.35);m.scale.set(.75,.75,.75);m.position.set(i%2?4.5:-4.5,0,-83+i*14);scene.add(m);traffic.push({v:m,speed:.07+(i%3)*.018,dir:i%2?1:-1})}
-
-// Playable driving prototype
-const game={active:false,speed:0,steer:0,gas:false,brake:false,left:false,right:false,cameraMode:0,collided:false};
-const speedReadout=document.querySelector('#speed'),cameraToggle=document.querySelector('#camera-toggle');
-const dashboard=new THREE.Group();
-const dash=new THREE.Mesh(new THREE.BoxGeometry(2.7,.42,.62),mat(0x252725,.55));dash.position.set(0,1.92,4.35);dashboard.add(dash);
-const wheelRing=new THREE.Mesh(new THREE.TorusGeometry(.39,.055,8,24),mat(0x171918,.45));wheelRing.position.set(0,2.25,3.95);wheelRing.rotation.x=.28;dashboard.add(wheelRing);
-const wheelHub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.12,12),mat(0x555650));wheelHub.rotation.x=Math.PI/2;wheelHub.position.set(0,2.25,3.95);dashboard.add(wheelHub);
-const dashScreen=new THREE.Mesh(new THREE.BoxGeometry(.72,.2,.025),mat(0x9a593d,.35));dashScreen.position.set(0,2.19,4.02);dashboard.add(dashScreen);bus.add(dashboard);
-const held={gas:false,brake:false,left:false,right:false,reverse:false};
-function setDrive(key,on){held[key]=on;document.querySelectorAll('[data-drive="'+key+'"]').forEach(b=>b.classList.toggle('active',on))}
-document.querySelectorAll('[data-drive]').forEach(b=>{const k=b.dataset.drive;b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);setDrive(k,true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>setDrive(k,false)))});addEventListener('pointerup',()=>Object.keys(held).forEach(k=>setDrive(k,false)));addEventListener('blur',()=>Object.keys(held).forEach(k=>setDrive(k,false)));
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','arrowup'].includes(k))setDrive('gas',true);if(['s','arrowdown',' '].includes(k))setDrive('brake',true);if(['a','arrowleft'].includes(k))setDrive('left',true);if(['d','arrowright'].includes(k))setDrive('right',true);if(k==='r')setDrive('reverse',true)});
-addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['w','arrowup'].includes(k))setDrive('gas',false);if(['s','arrowdown',' '].includes(k))setDrive('brake',false);if(['a','arrowleft'].includes(k))setDrive('left',false);if(['d','arrowright'].includes(k))setDrive('right',false);if(k==='r')setDrive('reverse',false)});
-function setCameraMode(){game.cameraMode=(game.cameraMode+1)%2;cameraToggle.textContent=game.cameraMode===0?'KAMERA: BELAKANG':'KAMERA: KABIN';showToast(game.cameraMode===0?'Kamera belakang':'Kamera kabin')}
-cameraToggle.onclick=setCameraMode;
-function startDriving(){game.active=true;game.speed=0;bus.position.set(0,0,-20);bus.rotation.set(0,0,0);document.body.classList.add('driving');document.querySelector('#drive-hint').textContent='TOMBOL KIRI/KANAN • GAS • REM • MUNDUR';cameraToggle.textContent='KAMERA: BELAKANG';game.cameraMode=0;resize()}
-function stopDriving(){game.active=false;game.speed=0;document.body.classList.remove('driving');for(const k of Object.keys(held))setDrive(k,false);resize()}
-document.querySelector('#play').onclick=startDriving;document.querySelector('#exit-drive').onclick=stopDriving;
-function updateDrive(dt){
- const accel=held.gas?7.5:0,reverseAccel=held.reverse?4.2:0,braking=held.brake?13:0;
- game.speed=Math.max(-5,Math.min(19,game.speed+accel*dt-reverseAccel*dt-braking*dt-((held.gas||held.reverse)?0:2.1*dt)));
- const steerInput=(held.right?1:0)-(held.left?1:0);
- if(Math.abs(game.speed)>.15){bus.rotation.y+=(steerInput*0.82*dt)*(Math.min(Math.abs(game.speed)/5,1))*(game.speed<0?-1:1);const forward=new THREE.Vector3(0,0,1).applyQuaternion(bus.quaternion);bus.position.addScaledVector(forward,game.speed*dt);if(bus.position.z>98)bus.position.z=-88;if(bus.position.z< -98)bus.position.z=88}
- bus.position.x=Math.max(-7.2,Math.min(7.2,bus.position.x));
- // Simple traffic contact: slow the bus if it reaches another vehicle.
- game.collided=false;
- for(const c of traffic){const dx=Math.abs(c.v.position.x-bus.position.x),dz=Math.abs(c.v.position.z-bus.position.z);if(dx<2.1&&dz<5.4){game.speed=Math.min(game.speed,2.2);game.collided=true}}
- speedReadout.textContent=Math.round(Math.abs(game.speed)*3.6);
+const sceneRoot=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color(0xa9c3c4);scene.fog=new THREE.Fog(0xa9c3c4,65,210);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,350);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;sceneRoot.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe5f2ff,0x565044,2));const sun=new THREE.DirectionalLight(0xffe0b5,2.4);sun.position.set(-35,55,25);scene.add(sun);
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const asphalt=mat(0x353735),sidewalk=mat(0x9b978d),white=mat(0xe6dfcc),green=mat(0x62a64d),dark=mat(0x202321),glass=mat(0x344d51,.25,.1);
+function box(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o}
+const ground= new THREE.Mesh(new THREE.PlaneGeometry(320,320),mat(0x68745c));ground.rotation.x=-Math.PI/2;ground.position.y=-.3;scene.add(ground);
+box(20,.12,280,asphalt,0,-.08,0);for(const s of [-1,1]){box(4,.18,280,sidewalk,s*12,.0,0);box(.18,.22,280,mat(0xd0c8b8),s*9.8,.04,0);for(let z=-130;z<140;z+=10)box(.13,.025,4,white,0,.0,z)}
+// City blocks: Jakarta-style offices, shophouses, warung fronts and signage.
+const buildingColors=[0xb4afa1,0x8c9995,0xc3b7a1,0x777e7a,0xd0c5b2,0x9b8d7b];
+function building(x,z,w,h,d,i){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(buildingColors[i%buildingColors.length]));body.position.y=h/2;g.add(body);const rows=Math.max(2,Math.floor(h/2.8)),cols=Math.max(2,Math.floor(w/1.7));for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){box(.75,1.05,.035,glass,-w/2+(c+.5)*w/cols,1.6+r*2.5,d/2+.025,g)}box(w+.25,.25,d+.25,mat(0x4b504d),0,h+.12,0,g);if(i%4===0){box(w*.7,.45,.12,green,0,1.2,d/2+.1,g)}g.position.set(x,0,z);scene.add(g)}
+for(let s of [-1,1])for(let i=0;i<34;i++){let z=-145+i*8.8;let w=5+Math.random()*5,h=8+Math.random()*26,d=5+Math.random()*5;building(s*(15+Math.random()*5),z,w,h,d,i)}
+// recognizable street furniture
+for(let s of [-1,1])for(let i=0;i<20;i++){let z=-135+i*14;let trunk= new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,2.8,7),mat(0x574332));trunk.position.set(s*11.2,1.4,z);scene.add(trunk);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(0x426b48));crown.position.set(s*11.2,3.35,z);scene.add(crown)}
+function sign(text,x,z,color=0x267b50){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#'+color.toString(16).padStart(6,'0');ctx.fillRect(0,0,512,128);ctx.fillStyle='white';ctx.font='bold 52px Arial';ctx.textAlign='center';ctx.fillText(text,256,82);const tex=new THREE.CanvasTexture(c);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(7,1.8),new THREE.MeshBasicMaterial({map:tex}));mesh.position.set(x,5,z);mesh.rotation.y=x>0?-Math.PI/2:Math.PI/2;scene.add(mesh)}
+sign('JL. SUDIRMAN',-9,-35);sign('THAMRIN',9,55);sign('MENTENG',-9,105);
+function makeBike(){const g=new THREE.Group();const wheelMat=mat(0x151716,.95),rubber=new THREE.Mesh(new THREE.TorusGeometry(.43,.12,8,16),wheelMat);rubber.rotation.y=Math.PI/2;rubber.position.set(0,.48,-.85);g.add(rubber);const front=new THREE.Mesh(new THREE.TorusGeometry(.43,.12,8,16),wheelMat);front.rotation.y=Math.PI/2;front.position.set(0,.48,.92);g.add(front);const frame=mat(0x287b49,.45,.25);box(.16,.22,1.45,frame,0,.85,0,g);box(.55,.22,.58,dark,0,1.13,-.15,g);box(.42,.25,.36,mat(0x2e8c50),0,1.28,.55,g);const fork=box(.09,.75,.1,mat(0x9b9c96,.35,.7),0,.83,.82,g);fork.rotation.x=-.18;const seat=box(.48,.13,.58,dark,0,1.4,-.48,g);seat.rotation.x=-.08;const rider=new THREE.Group();const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.58,4,8),mat(0x2d7549));torso.position.y=2.02;rider.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.24,12,10),mat(0xb77c59));head.position.set(0,2.52,.08);rider.add(head);const helmet=new THREE.Mesh(new THREE.SphereGeometry(.28,12,8,0,Math.PI*2,0,Math.PI*.55),mat(0x252b29,.3));helmet.position.set(0,2.62,.08);rider.add(helmet);for(let s of [-1,1]){let arm=box(.13,.55,.13,mat(0xb77c59),s*.29,1.95,.48,rider);arm.rotation.x=-.65;let leg=box(.17,.55,.17,dark,s*.18,1.48,-.15,rider);leg.rotation.x=.2}g.add(rider);const boxBag=new THREE.Mesh(new THREE.BoxGeometry(.7,.68,.55),mat(0x218c45,.65));boxBag.position.set(0,1.78,-.72);g.add(boxBag);box(.5,.12,.03,mat(0xffffff),0,1.85,-1.01,g);return g}
+const bike=makeBike();bike.position.set(0,0,-92);scene.add(bike);
+function car(color=0xc8c5b9){const g=new THREE.Group();box(1.65,.8,3.3,mat(color,.55),0,.65,0,g);box(1.4,.65,1.65,glass,0,1.28,-.15,g);for(let x of [-.7,.7])for(let z of [-1,1]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.14,12),dark);w.rotation.z=Math.PI/2;w.position.set(x,.32,z);g.add(w)}return g}
+const traffic=[];for(let i=0;i<19;i++){let v=car([0xd4d0c4,0x9c4938,0x3b4445,0xb5a57e,0xeeeeeb][i%5]);let lane=i%3-1;v.position.set(lane*4.7,.02,-130+i*13);scene.add(v);traffic.push({v,lane,speed:3+(i%4)*.65})}
+function scooter(){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(.65,.72,1.35),mat(0x292d2b));body.position.y=.65;g.add(body);for(let z of [-.55,.55]){let w=new THREE.Mesh(new THREE.TorusGeometry(.28,.09,7,14),dark);w.rotation.y=Math.PI/2;w.position.set(0,.3,z);g.add(w)}return g}
+for(let i=0;i<12;i++){let v=scooter();v.position.set(i%2?3.2:-3.2,.02,-120+i*19);scene.add(v);traffic.push({v,lane:i%2?1:-1,speed:4.5+(i%3)})}
+// Mission markers along the Jakarta route.
+function marker(color,x,z,label){const group=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(1.4,.13,8,24),mat(color,.35,.15));ring.rotation.x=Math.PI/2;ring.position.y=.18;group.add(ring);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,4,8),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.45}));beam.position.y=2;group.add(beam);group.position.set(x,0,z);scene.add(group);return group}
+const restaurant=marker(0x69c65b,-4,-28,'RESTO'),customer=marker(0xf2a34b,4,68,'CUSTOMER');customer.visible=false;
+let phase=0,money=0,active=false,camMode=0,speed=0,steer=0;const held={};let messageTimer=0;
+function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');clearTimeout(messageTimer);messageTimer=setTimeout(()=>el.classList.remove('show'),2300)}
+function setMission(){document.querySelector('#mission').innerHTML=phase===0?'<b>PESANAN MASUK • Rp18.000</b><br>Datangi restoran hijau di Jl. Sudirman.':phase===1?'<b>MAKANAN SUDAH DIAMBIL</b><br>Antarkan ke pelanggan di kawasan Menteng.':'<b>SHIFT SELESAI</b><br>Pesanan selesai. Cari pesanan berikutnya!';}
+const speedEl=document.querySelector('#speed');
+function start(){active=true;phase=0;money=0;speed=0;bike.position.set(0,0,-92);bike.rotation.y=0;restaurant.visible=true;customer.visible=false;document.body.classList.add('playing');document.querySelector('#money').textContent='Rp0';setMission();toast('Shift dimulai! Ikuti penanda hijau.');}
+document.querySelector('#start').onclick=start;
+document.querySelector('#exit').onclick=()=>{active=false;document.body.classList.remove('playing');Object.keys(held).forEach(k=>held[k]=false)};
+document.querySelector('#cam').onclick=()=>{camMode=1-camMode;toast(camMode?'Kamera dekat':'Kamera belakang')};
+document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=true;b.classList.add('active');b.setPointerCapture?.(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{held[k]=false;b.classList.remove('active')}))});
+addEventListener('pointerup',()=>document.querySelectorAll('[data-k]').forEach(b=>{held[b.dataset.k]=false;b.classList.remove('active')}));
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')held.gas=true;if(k==='a'||k==='arrowleft')held.left=true;if(k==='d'||k==='arrowright')held.right=true;if(k==='s'||k==='arrowdown'||k===' ')held.brake=true});
+addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')held.gas=false;if(k==='a'||k==='arrowleft')held.left=false;if(k==='d'||k==='arrowright')held.right=false;if(k==='s'||k==='arrowdown'||k===' ')held.brake=false});
+function hitTest(nx,nz){for(const c of traffic){let dx=Math.abs(nx-c.v.position.x),dz=Math.abs(nz-c.v.position.z);if(dx<1.35&&dz<2.35)return true}return false}
+function update(dt){let accel=held.gas?10:0,brake=held.brake?16:0;speed=Math.max(0,Math.min(18,speed+(accel-brake-(held.gas?0:2.8))*dt));let steerInput=(held.right?1:0)-(held.left?1:0);steer=THREE.MathUtils.damp(steer,steerInput,5,dt);let nx=bike.position.x+steer*speed*.16*dt,nz=bike.position.z+speed*dt*.85;nx=THREE.MathUtils.clamp(nx,-8.3,8.3);if(hitTest(nx,nz)){speed=0;toast('BRAK! Ada kendaraan di depan.');}else{bike.position.x=nx;bike.position.z=nz}bike.rotation.z=-steer*.12*(speed/18);bike.rotation.y=steer*.16;
+for(const c of traffic){c.v.position.z+=c.speed*dt;if(c.v.position.z>145)c.v.position.z=-145-Math.random()*35}
+if(phase===0&&bike.position.distanceTo(new THREE.Vector3(-4,0,-28))<5){phase=1;restaurant.visible=false;customer.visible=true;setMission();toast('Makanan diambil! Antar ke pelanggan.')}
+if(phase===1&&bike.position.distanceTo(new THREE.Vector3(4,0,68))<6){phase=2;customer.visible=false;money+=18000;document.querySelector('#money').textContent='Rp'+money.toLocaleString('id-ID');setMission();document.querySelector('#ptitle').textContent='Pesanan berhasil!';document.querySelector('#pbody').textContent='Mantap! Makanan berhasil diantar. Kamu mendapat Rp18.000. Tekan lanjutkan untuk menerima pesanan baru.';document.querySelector('#panel').classList.add('show');}
+speedEl.textContent=Math.round(speed*3.6);document.querySelector('#area').textContent=bike.position.z< -45?'SUDIRMAN':bike.position.z<30?'THAMRIN':'MENTENG';
 }
-function updateCamera(dt){
- const desired=new THREE.Vector3(),look=new THREE.Vector3();
- if(game.cameraMode===0){bus.localToWorld(desired.set(0,7.2,-15.5));bus.localToWorld(look.set(0,2.4,13));camera.fov=66}
- else{bus.localToWorld(desired.set(0,2.92,3.72));bus.localToWorld(look.set(0,2.75,28));camera.fov=76}
- camera.position.lerp(desired,1-Math.exp(-5.5*dt));camera.lookAt(look);camera.updateProjectionMatrix();
-}
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
- for(const c of traffic){c.v.position.z+=c.speed*c.dir*(game.active?1.6:1);if(c.v.position.z>105)c.v.position.z=-105;if(c.v.position.z< -105)c.v.position.z=105}
- if(game.active){updateDrive(dt);updateCamera(dt)}else{bus.position.y=Math.sin(t*1.1)*.012;bus.rotation.y=-.12+Math.sin(t*.19)*.012;camera.position.x=17+Math.sin(t*.09)*.45;camera.lookAt(0,3,-5)}
- renderer.render(scene,camera)}animate();
-function resize(){camera.aspect=innerWidth/innerHeight;if(typeof game==='undefined'||!game.active){if(innerWidth>innerHeight){camera.position.set(17,10,23);camera.fov=43}else{camera.position.set(19,13,27);camera.fov=48}}camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))}addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));
-let landscapeMode=false;const rotateButton=document.querySelector('#rotate'),rotateLabel=document.querySelector('#rotate-label');rotateButton.onclick=async()=>{if(!landscapeMode){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape');landscapeMode=true;rotateLabel.textContent='KEMBALI POTRET';rotateButton.querySelector('.symbol').textContent='↙';showToast('Mode landscape aktif. Tekan tombol ini lagi untuk kembali.')}catch(e){showToast('Putar HP ke samping. Tombol ini tetap tersedia untuk keluar dari mode layar penuh.')}}else{try{if(screen.orientation?.unlock)screen.orientation.unlock();if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch(e){}landscapeMode=false;rotateLabel.textContent='MODE LANDSCAPE';rotateButton.querySelector('.symbol').textContent='↗';showToast('Mode dikembalikan. Aktifkan putar otomatis lalu tegakkan HP.')}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&landscapeMode){if(screen.orientation?.unlock)screen.orientation.unlock();landscapeMode=false;rotateLabel.textContent='MODE LANDSCAPE';rotateButton.querySelector('.symbol').textContent='↗'}resize()});
-function showToast(s){let t=document.querySelector('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-const panel=document.querySelector('#panel'),title=document.querySelector('#panel-title'),body=document.querySelector('#panel-body');const data={routes:['Daftar koridor','<div class="route">Koridor 1 · Blok M — Kota <b>COMING SOON</b></div><div class="route">Koridor 9 · Pinang Ranti — Pluit <b>COMING SOON</b></div><div class="route">Koridor 13 · Ciledug — Tendean <b>COMING SOON</b></div>'],garage:['Armada','<div class="route">Bus tunggal <b>COMING SOON</b></div><div class="route">Bus gandeng <b>COMING SOON</b></div><div class="route">Bus listrik <b>COMING SOON</b></div>'],settings:['Pengaturan','<p>Pengaturan grafis dan kontrol akan hadir bersama mode mengemudi. Tampilan 3D saat ini disetel untuk menjaga performa ponsel.</p>'],about:['Tentang Game','<p>GAME-TJ adalah proyek simulator bus TransJakarta dengan latar jalanan Jakarta. Versi ini sudah memiliki prototipe mengemudi dengan kamera kabin dan kamera belakang.</p>']};function openPanel(k){title.textContent=data[k][0];body.innerHTML=data[k][1];panel.classList.add('show')}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));document.querySelector('#close').onclick=()=>panel.classList.remove('show');panel.onclick=e=>{if(e.target===panel)panel.classList.remove('show')};
-</script>
-</body></html>
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);const t=clock.elapsedTime;if(active)update(dt);else bike.position.y=Math.sin(t*2)*.015;
+let target=new THREE.Vector3(),look=new THREE.Vector3();if(camMode===0){target.set(bike.position.x*.6,6.4,bike.position.z-11);look.set(bike.position.x,1.5,bike.position.z+8)}else{target.set(bike.position.x,3,bike.position.z-2.1);look.set(bike.position.x,1.4,bike.position.z+14)}camera.position.lerp(target,1-Math.exp(-5*dt));camera.lookAt(look);renderer.render(scene,camera)}
+animate();
+document.querySelector('#continue').onclick=()=>{document.querySelector('#panel').classList.remove('show');phase=0;bike.position.set(0,0,-92);restaurant.visible=true;customer.visible=false;speed=0;setMission();toast('Pesanan baru tersedia!')};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))});
+</script></body></html>
