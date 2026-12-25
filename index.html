@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#151513"><title>OJOL JAKARTA — Food Delivery Simulator</title>
 <style>
-:root{--bg:#171714;--paper:#f1eadc;--orange:#f0643d;--green:#78bd62}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--paper);font-family:Arial,sans-serif;touch-action:none}button{font:inherit}#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
-header{position:fixed;z-index:3;top:0;left:0;right:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.brand{font-weight:900;letter-spacing:.13em;font-size:13px;text-shadow:0 2px 8px #000}.brand b{color:var(--green)}.pill{background:#171714d9;border:1px solid #ffffff35;padding:9px 12px;border-radius:8px;font-size:10px;letter-spacing:.08em}
-main{position:fixed;z-index:3;left:7vw;top:49%;transform:translateY(-45%);width:min(490px,85vw)}.kicker{color:var(--green);font-weight:900;font-size:10px;letter-spacing:.22em;margin-bottom:15px}h1{font-size:clamp(55px,10vw,100px);line-height:.82;letter-spacing:-.08em;margin:0;font-weight:1000}h1 span{color:var(--green)}.desc{max-width:370px;color:#d1cabb;font-size:13px;line-height:1.7;margin:22px 0}.btn{border:0;background:#e9e2d4;color:#191916;padding:15px 22px;font-size:10px;letter-spacing:.15em;font-weight:900;cursor:pointer;border-radius:6px}.btn.primary{background:var(--green);color:#10140e}.sub{display:block;color:#c8c0b2;font-size:9px;letter-spacing:.15em;margin-top:17px}
+:root{--bg:#171714;--paper:#f1eadc;--orange:#f0643d;--green:#78bd62}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--paper);font-family:Arial,sans-serif;touch-action:none}button{font:inherit} #scene{position:fixed;inset:0;pointer-events:none}canvas{display:block;width:100%;height:100%}
+header{position:fixed;z-index:11;top:0;left:0;right:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.brand{font-weight:900;letter-spacing:.13em;font-size:13px;text-shadow:0 2px 8px #000}.brand b{color:var(--green)}.pill{background:#171714d9;border:1px solid #ffffff35;padding:9px 12px;border-radius:8px;font-size:10px;letter-spacing:.08em}
+main{position:fixed;z-index:10;left:7vw;top:49%;transform:translateY(-45%);width:min(490px,85vw)}.kicker{color:var(--green);font-weight:900;font-size:10px;letter-spacing:.22em;margin-bottom:15px}h1{font-size:clamp(55px,10vw,100px);line-height:.82;letter-spacing:-.08em;margin:0;font-weight:1000}h1 span{color:var(--green)}.desc{max-width:370px;color:#d1cabb;font-size:13px;line-height:1.7;margin:22px 0}.btn{border:0;background:#e9e2d4;color:#191916;padding:15px 22px;font-size:10px;letter-spacing:.15em;font-weight:900;cursor:pointer;border-radius:6px}.btn.primary{background:var(--green);color:#10140e}.sub{display:block;color:#c8c0b2;font-size:9px;letter-spacing:.15em;margin-top:17px}
 #hud{display:none;position:fixed;inset:0;z-index:4;pointer-events:none}body.playing #hud{display:block}body.playing main,body.playing header{display:none}.toprow{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.hudbox{background:#171714dc;border:1px solid #ffffff35;padding:9px 11px;border-radius:9px;font-size:9px;letter-spacing:.08em;backdrop-filter:blur(8px)}.hudbox strong{display:block;font-size:18px;color:var(--green);margin-top:3px}.right{display:flex;gap:6px;pointer-events:auto}.hudbtn{background:#171714e8;color:#fff;border:1px solid #ffffff55;padding:10px;border-radius:8px;font-size:9px;font-weight:900}.mission{position:absolute;top:76px;left:50%;transform:translateX(-50%);background:#171714e8;border:1px solid #ffffff35;border-radius:10px;padding:10px 14px;min-width:min(330px,86vw);text-align:center;font-size:10px;line-height:1.5}.mission b{color:var(--green)}.bottom{position:absolute;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.controls{display:flex;gap:7px;pointer-events:auto}.ctrl{width:58px;height:58px;border:1px solid #ffffff60;border-radius:13px;background:#171714d9;color:#fff;font-size:10px;font-weight:900;touch-action:none;user-select:none}.ctrl.big{width:72px;height:72px;background:#5b9f48;color:#10140e;border:0}.ctrl.brake{background:#9a4937}.ctrl.active{filter:brightness(1.35);transform:scale(.96)}.maptag{position:absolute;right:10px;top:130px;background:#171714dc;padding:8px 11px;border-radius:7px;font-size:9px;letter-spacing:.1em}.toast{position:fixed;z-index:8;left:50%;bottom:100px;transform:translateX(-50%);background:#eee8dc;color:#171714;padding:11px 15px;border-radius:8px;font-size:11px;font-weight:900;display:none;white-space:nowrap}.toast.show{display:block}
 .panel{position:fixed;inset:0;z-index:7;display:none;place-items:center;background:#10100fee;padding:20px}.panel.show{display:grid}.card{max-width:420px;width:100%;padding:25px;background:#252520;border:1px solid #ffffff33;border-radius:12px}.card h2{margin:0 0 10px}.card p{color:#ccc4b6;font-size:13px;line-height:1.7}.card button{margin-top:10px}
 @media(orientation:landscape) and (max-height:520px){.mission{top:62px;left:50%;font-size:9px;padding:7px 10px}.ctrl{width:54px;height:54px}.ctrl.big{width:64px;height:64px}.bottom{bottom:7px}.toprow{top:7px}.maptag{top:112px}}
@@ -31,9 +31,22 @@ main{position:fixed;z-index:3;left:7vw;top:49%;transform:translateY(-45%);width:
 @media(orientation:landscape) and (max-height:520px){.ctrl{width:56px;height:54px}.ctrl.big{width:66px;height:66px}.mission{top:60px}.maptag{top:108px}}
 </style></head><body><div id="scene"></div>
 <header><div class="brand">JAKARTA <b>RIDE</b> / SIMULATOR</div><div class="pill">EARLY ACCESS • 0.5</div></header>
-<main><div class="kicker">OPEN CITY • FOOD DELIVERY</div><h1>GAS<br><span>ANTAR.</span></h1><p class="desc">Jadi driver ojol di jalanan Jakarta. Ambil pesanan, terobos padatnya lalu lintas dengan hati-hati, dan antar makanan sampai ke pelanggan.</p><button class="btn primary" id="start">▶ &nbsp; MULAI SHIFT</button><span class="sub">EXPANDED CITY • SUDIRMAN — THAMRIN — MENTENG — KUNINGAN</span></main>
+<main><div class="kicker">OPEN CITY • FOOD DELIVERY</div><h1>GAS<br><span>ANTAR.</span></h1><p class="desc">Jadi driver ojol di jalanan Jakarta. Ambil pesanan, terobos padatnya lalu lintas dengan hati-hati, dan antar makanan sampai ke pelanggan.</p><button class="btn primary" id="start" type="button">▶ &nbsp; MULAI SHIFT</button><span class="sub">EXPANDED CITY • SUDIRMAN — THAMRIN — MENTENG — KUNINGAN</span></main>
 <div id="hud"><div class="toprow"><div class="hudbox">KECEPATAN<strong><span id="speed">0</span> KM/J</strong></div><div class="right"><button class="hudbtn" id="cam">KAMERA</button><button class="hudbtn" id="exit">KELUAR</button></div><div class="hudbox">SALDO<strong id="money">Rp0</strong></div></div><div class="mission" id="mission"><b>PESANAN BARU</b><br>Menuju restoran untuk mengambil makanan.</div><div class="maptag" id="area">JAKARTA PUSAT</div><div class="bottom"><div class="controls"><button class="ctrl" data-k="left">◀<br>KIRI</button><button class="ctrl" data-k="right">▶<br>KANAN</button></div><div class="controls"><button class="ctrl brake" data-k="brake">REM</button><button class="ctrl big" data-k="gas">▲<br>GAS</button></div></div></div>
 <div class="toast" id="toast"></div><div class="panel" id="panel"><div class="card"><h2 id="ptitle">Pesanan selesai!</h2><p id="pbody"></p><button class="btn primary" id="continue">LANJUTKAN</button></div></div>
+<script>
+window.__ojolStartReady=false;window.__ojolStartPending=false;window.__startOjolGame=null;
+document.addEventListener('click',function(e){
+ const button=e.target.closest('#start');if(!button)return;
+ e.preventDefault();e.stopPropagation();
+ if(typeof window.__startOjolGame==='function'){window.__startOjolGame();return;}
+ window.__ojolStartPending=true;button.disabled=true;button.textContent='MEMUAT KOTA...';
+ setTimeout(function(){if(!window.__ojolStartReady){button.disabled=false;button.textContent='COBA MULAI LAGI';}},10000);
+},true);
+function showLoadError(){if(!window.__ojolStartReady){const b=document.querySelector('#start');if(b){b.disabled=false;b.textContent='GAGAL MEMUAT • COBA LAGI';}}}
+window.addEventListener('error',showLoadError);
+window.addEventListener('unhandledrejection',showLoadError);
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const sceneRoot=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color(0xa9c3c4);scene.fog=new THREE.Fog(0xa9c3c4,65,210);
@@ -45,9 +58,27 @@ const asphalt=mat(0x353735),sidewalk=mat(0x9b978d),white=mat(0xe6dfcc),green=mat
 function box(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o}
 const ground= new THREE.Mesh(new THREE.PlaneGeometry(320,320),mat(0x68745c));ground.rotation.x=-Math.PI/2;ground.position.y=-.3;scene.add(ground);
 box(22,.16,620,asphalt,0,-.08,0);for(let z=-270;z<300;z+=90){for(let x=-8;x<=8;x+=2)box(1.15,.025,.42,white,x,.035,z-8.5);for(const s of [-1,1]){const pole=new THREE.Group();const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,5.5,8),mat(0x555c58));shaft.position.y=2.75;pole.add(shaft);box(.42,1.05,.32,dark,0,4.75,0,pole);for(let j=0;j<3;j++){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),mat([0xd94a3c,0xe6b84f,0x55b86b][j],.3));lamp.position.set(0,5.05-j*.3,.18);pole.add(lamp)}pole.position.set(s*10.1,0,z);scene.add(pole)}}for(const s of [-1,1]){box(4,.18,620,sidewalk,s*13,.0,0);box(.18,.22,620,mat(0xd0c8b8),s*10.8,.04,0);for(let z=-300;z<320;z+=10)box(.13,.025,4,white,0,.0,z);for(let z=-270;z<300;z+=90){box(50,.14,13,asphalt,0,-.015,z);for(let x=-20;x<=20;x+=4)box(2.2,.025,.18,white,x,.07,z-6.4);for(let s2 of [-1,1])box(2,.2,13,sidewalk,s2*24,.02,z)}}
-// City blocks: Jakarta-style offices, shophouses, warung fronts and signage.
+// City blocks: keep the route long, but render facades as one textured surface per building
+// instead of thousands of separate window meshes (important for mid-range phones).
 const buildingColors=[0xb4afa1,0x8c9995,0xc3b7a1,0x777e7a,0xd0c5b2,0x9b8d7b];
-function building(x,z,w,h,d,i){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(buildingColors[i%buildingColors.length]));body.position.y=h/2;g.add(body);const rows=Math.max(2,Math.floor(h/2.8)),cols=Math.max(2,Math.floor(w/1.7));for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){box(.75,1.05,.035,glass,-w/2+(c+.5)*w/cols,1.6+r*2.5,d/2+.025,g)}box(w+.25,.25,d+.25,mat(0x4b504d),0,h+.12,0,g);if(i%4===0){box(w*.7,.45,.12,green,0,1.2,d/2+.1,g)}g.position.set(x,0,z);scene.add(g)}
+const facadeCanvas=document.createElement('canvas');facadeCanvas.width=256;facadeCanvas.height=512;
+const facadeCtx=facadeCanvas.getContext('2d');facadeCtx.fillStyle='#465451';facadeCtx.fillRect(0,0,256,512);
+for(let row=0;row<12;row++)for(let col=0;col<5;col++){
+  facadeCtx.fillStyle=(row+col)%4===0?'#b7c9c3':'#91aaa5';
+  facadeCtx.fillRect(13+col*49,12+row*41,27,25);
+}
+const facadeTexture=new THREE.CanvasTexture(facadeCanvas);facadeTexture.colorSpace=THREE.SRGBColorSpace;
+const facadeMaterial=new THREE.MeshBasicMaterial({map:facadeTexture});
+function building(x,z,w,h,d,i){
+ const g=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(buildingColors[i%buildingColors.length]));
+ body.position.y=h/2;g.add(body);
+ const facade=new THREE.Mesh(new THREE.PlaneGeometry(w*.86,h*.84),facadeMaterial);
+ facade.position.set(0,h*.5,d/2+.035);g.add(facade);
+ box(w+.25,.25,d+.25,mat(0x4b504d),0,h+.12,0,g);
+ if(i%4===0)box(w*.7,.45,.12,green,0,1.2,d/2+.1,g);
+ g.position.set(x,0,z);scene.add(g);
+}
 for(let s of [-1,1])for(let i=0;i<70;i++){let z=-305+i*8.8;let w=5+Math.random()*5,h=8+Math.random()*26,d=5+Math.random()*5;building(s*(15+Math.random()*5),z,w,h,d,i)}
 // recognizable street furniture
 for(let s of [-1,1])for(let i=0;i<44;i++){let z=-290+i*14;let trunk= new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,2.8,7),mat(0x574332));trunk.position.set(s*11.2,1.4,z);scene.add(trunk);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(0x426b48));crown.position.set(s*11.2,3.35,z);scene.add(crown)}
@@ -92,7 +123,11 @@ function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.
 function setMission(){document.querySelector('#mission').innerHTML=phase===0?'<b>PESANAN MASUK • Rp18.000</b><br>Datangi restoran hijau di Jl. Sudirman.':phase===1?'<b>MAKANAN SUDAH DIAMBIL</b><br>Antarkan ke pelanggan di kawasan Menteng.':'<b>SHIFT SELESAI</b><br>Pesanan selesai. Cari pesanan berikutnya!';}
 const speedEl=document.querySelector('#speed');
 function start(){active=true;phase=0;money=0;speed=0;bike.position.set(0,0,-92);bike.rotation.y=0;restaurant.visible=true;customer.visible=false;document.body.classList.add('playing');document.querySelector('#money').textContent='Rp0';setMission();toast('Shift dimulai! Ikuti penanda hijau.');}
-document.querySelector('#start').onclick=start;
+window.__startOjolGame=start;
+window.__ojolStartReady=true;
+const startButton=document.querySelector('#start');
+if(startButton){startButton.disabled=false;startButton.textContent='▶ MULAI SHIFT';}
+if(window.__ojolStartPending){window.__ojolStartPending=false;start();}
 document.querySelector('#exit').onclick=()=>{active=false;document.body.classList.remove('playing');Object.keys(held).forEach(k=>held[k]=false)};
 document.querySelector('#cam').onclick=()=>{camMode=1-camMode;toast(camMode?'Kamera dekat / kabin':'Kamera belakang')};
 document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('pointerdown',e=>{e.preventDefault();activePointers.set(e.pointerId,k);held[k]=true;b.classList.add('active');b.setPointerCapture?.(e.pointerId)});const release=e=>{const key=activePointers.get(e.pointerId);if(key){activePointers.delete(e.pointerId);held[key]=[...activePointers.values()].includes(key);b.classList.toggle('active',held[key])}};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release))});addEventListener('blur',()=>{activePointers.clear();Object.keys(held).forEach(k=>held[k]=false);document.querySelectorAll('[data-k]').forEach(b=>b.classList.remove('active'))});
