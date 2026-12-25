@@ -129,8 +129,8 @@ document.querySelector('#play').onclick=startDriving;document.querySelector('#ex
 function updateDrive(dt){
  const accel=held.gas?7.5:0,braking=held.brake?13:0;
  game.speed=Math.max(0,Math.min(19,game.speed+accel*dt-braking*dt-(held.gas?0:2.1*dt)));
- const steerInput=(held.left?1:0)-(held.right?1:0);
- if(game.speed>.15){bus.rotation.y+=(steerInput*0.82*dt)*(Math.min(game.speed/5,1));const forward=new THREE.Vector3(0,0,1).applyQuaternion(bus.quaternion);bus.position.addScaledVector(forward,game.speed*dt)}
+ const steerInput=(held.right?1:0)-(held.left?1:0);
+ if(game.speed>.15){bus.rotation.y+=(steerInput*0.82*dt)*(Math.min(game.speed/5,1));const forward=new THREE.Vector3(0,0,1).applyQuaternion(bus.quaternion);bus.position.addScaledVector(forward,game.speed*dt);if(bus.position.z>98)bus.position.z=-88}
  bus.position.x=Math.max(-7.2,Math.min(7.2,bus.position.x));
  // Simple traffic contact: slow the bus if it reaches another vehicle.
  game.collided=false;
