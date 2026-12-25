@@ -7,6 +7,28 @@ main{position:fixed;z-index:3;left:7vw;top:49%;transform:translateY(-45%);width:
 #hud{display:none;position:fixed;inset:0;z-index:4;pointer-events:none}body.playing #hud{display:block}body.playing main,body.playing header{display:none}.toprow{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.hudbox{background:#171714dc;border:1px solid #ffffff35;padding:9px 11px;border-radius:9px;font-size:9px;letter-spacing:.08em;backdrop-filter:blur(8px)}.hudbox strong{display:block;font-size:18px;color:var(--green);margin-top:3px}.right{display:flex;gap:6px;pointer-events:auto}.hudbtn{background:#171714e8;color:#fff;border:1px solid #ffffff55;padding:10px;border-radius:8px;font-size:9px;font-weight:900}.mission{position:absolute;top:76px;left:50%;transform:translateX(-50%);background:#171714e8;border:1px solid #ffffff35;border-radius:10px;padding:10px 14px;min-width:min(330px,86vw);text-align:center;font-size:10px;line-height:1.5}.mission b{color:var(--green)}.bottom{position:absolute;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.controls{display:flex;gap:7px;pointer-events:auto}.ctrl{width:58px;height:58px;border:1px solid #ffffff60;border-radius:13px;background:#171714d9;color:#fff;font-size:10px;font-weight:900;touch-action:none;user-select:none}.ctrl.big{width:72px;height:72px;background:#5b9f48;color:#10140e;border:0}.ctrl.brake{background:#9a4937}.ctrl.active{filter:brightness(1.35);transform:scale(.96)}.maptag{position:absolute;right:10px;top:130px;background:#171714dc;padding:8px 11px;border-radius:7px;font-size:9px;letter-spacing:.1em}.toast{position:fixed;z-index:8;left:50%;bottom:100px;transform:translateX(-50%);background:#eee8dc;color:#171714;padding:11px 15px;border-radius:8px;font-size:11px;font-weight:900;display:none;white-space:nowrap}.toast.show{display:block}
 .panel{position:fixed;inset:0;z-index:7;display:none;place-items:center;background:#10100fee;padding:20px}.panel.show{display:grid}.card{max-width:420px;width:100%;padding:25px;background:#252520;border:1px solid #ffffff33;border-radius:12px}.card h2{margin:0 0 10px}.card p{color:#ccc4b6;font-size:13px;line-height:1.7}.card button{margin-top:10px}
 @media(orientation:landscape) and (max-height:520px){.mission{top:62px;left:50%;font-size:9px;padding:7px 10px}.ctrl{width:54px;height:54px}.ctrl.big{width:64px;height:64px}.bottom{bottom:7px}.toprow{top:7px}.maptag{top:112px}}
+
+/* UI refresh 0.5 */
+:root{--green:#6fca70;--paper:#f4eee3}
+.brand{letter-spacing:.16em;text-shadow:0 3px 16px #0009}
+.pill,.hudbox,.mission,.maptag{border:1px solid #ffffff40;box-shadow:0 10px 28px #0005;backdrop-filter:blur(12px)}
+.btn{border-radius:9px;box-shadow:0 10px 26px #0004;transition:transform .16s,filter .16s}
+.btn:active,.hudbtn:active,.ctrl:active{transform:scale(.96);filter:brightness(1.12)}
+.hudbox{min-width:94px;border-radius:11px;padding:10px 13px}
+.hudbox strong{font-variant-numeric:tabular-nums}
+.hudbtn{border-radius:10px;padding:12px 14px;border-color:#ffffff4a;letter-spacing:.08em}
+.mission{border-radius:13px;min-width:min(350px,88vw);padding:12px 17px;font-size:11px}
+.mission b{font-size:10px;letter-spacing:.1em}
+.bottom{align-items:flex-end;padding:0 2px}
+.controls{gap:9px}
+.ctrl{width:66px;height:64px;border-radius:17px;border-color:#ffffff50;background:linear-gradient(145deg,#30332fef,#151714f2);font-size:11px;box-shadow:0 9px 25px #0008}
+.ctrl.big{width:82px;height:82px;border-radius:23px;background:linear-gradient(145deg,#8bd77d,#459c4d);color:#10200f;font-size:13px}
+.ctrl.brake{background:linear-gradient(145deg,#b85d49,#78372d);color:#fff}
+.ctrl.active{transform:translateY(2px) scale(.96);filter:brightness(1.28)}
+.maptag{border-radius:9px;padding:10px 13px;font-weight:900}
+.card{border-radius:16px;box-shadow:0 20px 60px #0009}
+@media(max-width:480px){header{padding:14px}.brand{font-size:11px}.pill{font-size:8px;padding:8px}.hudbox{min-width:78px;padding:8px}.hudbox strong{font-size:15px}.hudbtn{padding:10px 9px;font-size:8px}.ctrl{width:58px;height:58px;border-radius:14px}.ctrl.big{width:70px;height:70px}.mission{top:70px}.maptag{top:122px;font-size:8px}}
+@media(orientation:landscape) and (max-height:520px){.ctrl{width:56px;height:54px}.ctrl.big{width:66px;height:66px}.mission{top:60px}.maptag{top:108px}}
 </style></head><body><div id="scene"></div>
 <header><div class="brand">JAKARTA <b>RIDE</b> / SIMULATOR</div><div class="pill">EARLY ACCESS • 0.5</div></header>
 <main><div class="kicker">OPEN CITY • FOOD DELIVERY</div><h1>GAS<br><span>ANTAR.</span></h1><p class="desc">Jadi driver ojol di jalanan Jakarta. Ambil pesanan, terobos padatnya lalu lintas dengan hati-hati, dan antar makanan sampai ke pelanggan.</p><button class="btn primary" id="start">▶ &nbsp; MULAI SHIFT</button><span class="sub">EXPANDED CITY • SUDIRMAN — THAMRIN — MENTENG — KUNINGAN</span></main>
@@ -72,7 +94,7 @@ const speedEl=document.querySelector('#speed');
 function start(){active=true;phase=0;money=0;speed=0;bike.position.set(0,0,-92);bike.rotation.y=0;restaurant.visible=true;customer.visible=false;document.body.classList.add('playing');document.querySelector('#money').textContent='Rp0';setMission();toast('Shift dimulai! Ikuti penanda hijau.');}
 document.querySelector('#start').onclick=start;
 document.querySelector('#exit').onclick=()=>{active=false;document.body.classList.remove('playing');Object.keys(held).forEach(k=>held[k]=false)};
-document.querySelector('#cam').onclick=()=>{camMode=1-camMode;toast(camMode?'Kamera dekat':'Kamera belakang')};
+document.querySelector('#cam').onclick=()=>{camMode=1-camMode;toast(camMode?'Kamera dekat / kabin':'Kamera belakang')};
 document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('pointerdown',e=>{e.preventDefault();activePointers.set(e.pointerId,k);held[k]=true;b.classList.add('active')});const release=e=>{const key=activePointers.get(e.pointerId);if(key){activePointers.delete(e.pointerId);held[key]=[...activePointers.values()].includes(key);b.classList.toggle('active',held[key])}};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release))});addEventListener('blur',()=>{activePointers.clear();Object.keys(held).forEach(k=>held[k]=false);document.querySelectorAll('[data-k]').forEach(b=>b.classList.remove('active'))});
 addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')held.gas=true;if(k==='a'||k==='arrowleft')held.left=true;if(k==='d'||k==='arrowright')held.right=true;if(k==='s'||k==='arrowdown'||k===' ')held.brake=true});
 addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')held.gas=false;if(k==='a'||k==='arrowleft')held.left=false;if(k==='d'||k==='arrowright')held.right=false;if(k==='s'||k==='arrowdown'||k===' ')held.brake=false});
