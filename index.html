@@ -56,12 +56,12 @@ body.driving #drive-ui{display:block}
 .hud-btn:active,.drive-control:active,.drive-control.active{background:var(--orange);color:#171716}
 .hud-bottom{position:absolute;left:16px;right:16px;bottom:15px;display:flex;justify-content:space-between;align-items:flex-end}
 .drive-controls{display:flex;gap:9px;align-items:flex-end;pointer-events:auto}
-.drive-control{min-width:62px;min-height:57px;font-size:11px}
-.drive-control.gas{min-width:78px;min-height:72px;background:#d95b3d;color:#171716;border-color:#f0785c}
-.drive-control.brake{min-width:70px;min-height:62px}
+.drive-control{min-width:72px;min-height:68px;font-size:11px;border-radius:12px;box-shadow:0 7px 22px #0008;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.drive-control.gas{min-width:88px;min-height:82px;background:#d95b3d;color:#171716;border-color:#f0785c;font-size:12px}
+.drive-control.brake{min-width:76px;min-height:70px}.drive-control.reverse{min-width:64px;min-height:58px;background:#34332f}
 #drive-hint{position:absolute;left:50%;top:82px;transform:translateX(-50%);padding:8px 12px;background:#171716b8;color:#eee;font-size:9px;letter-spacing:.08em;white-space:nowrap}
 body.driving .vignette{display:none}
-@media (orientation:portrait){.hud-top{top:8px;left:8px;right:8px}.hud-bottom{left:8px;right:8px;bottom:8px}.drive-control{min-width:49px;min-height:52px;padding:8px;font-size:9px}.drive-control.gas{min-width:62px;min-height:64px}.drive-control.brake{min-width:56px;min-height:58px}.hud-chip{padding:7px 9px;font-size:8px}#drive-hint{top:68px;font-size:8px}}
+@media (orientation:portrait){.hud-top{top:8px;left:8px;right:8px}.hud-bottom{left:8px;right:8px;bottom:8px}.drive-control{min-width:54px;min-height:58px;padding:8px;font-size:9px;border-radius:10px}.drive-control.gas{min-width:68px;min-height:70px}.drive-control.brake{min-width:58px;min-height:60px}.drive-control.reverse{min-width:52px;min-height:52px}.hud-chip{padding:7px 9px;font-size:8px}#drive-hint{top:68px;font-size:8px}}
 </style>
 </head>
 <body>
@@ -77,7 +77,7 @@ body.driving .vignette{display:none}
  <div id="drive-hint">WASD / TOMBOL LAYAR UNTUK MENGEMUDI</div>
  <div class="hud-bottom">
   <div class="drive-controls"><button class="drive-control" data-drive="left">◀<br>BELOK</button><button class="drive-control" data-drive="right">▶<br>BELOK</button></div>
-  <div class="drive-controls"><button class="drive-control brake" data-drive="brake">REM</button><button class="drive-control gas" data-drive="gas">GAS ▲</button></div>
+  <div class="drive-controls"><button class="drive-control reverse" data-drive="reverse">▼<br>MUNDUR</button><button class="drive-control brake" data-drive="brake">■<br>REM</button><button class="drive-control gas" data-drive="gas">▲<br>GAS</button></div>
  </div>
 </div><div class="panel" id="panel"><div class="panel-card"><button class="close" id="close">×</button><div class="kicker">GAME-TJ / 0.2</div><h2 id="panel-title">Rute</h2><div id="panel-body"></div></div></div><div class="toast" id="toast">Mode landscape akan aktif jika perangkat dan browser mendukungnya.</div>
 <script type="module">
@@ -116,26 +116,26 @@ const dash=new THREE.Mesh(new THREE.BoxGeometry(2.7,.42,.62),mat(0x252725,.55));
 const wheelRing=new THREE.Mesh(new THREE.TorusGeometry(.39,.055,8,24),mat(0x171918,.45));wheelRing.position.set(0,2.25,3.95);wheelRing.rotation.x=.28;dashboard.add(wheelRing);
 const wheelHub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.12,12),mat(0x555650));wheelHub.rotation.x=Math.PI/2;wheelHub.position.set(0,2.25,3.95);dashboard.add(wheelHub);
 const dashScreen=new THREE.Mesh(new THREE.BoxGeometry(.72,.2,.025),mat(0x9a593d,.35));dashScreen.position.set(0,2.19,4.02);dashboard.add(dashScreen);bus.add(dashboard);
-const held={gas:false,brake:false,left:false,right:false};
+const held={gas:false,brake:false,left:false,right:false,reverse:false};
 function setDrive(key,on){held[key]=on;document.querySelectorAll('[data-drive="'+key+'"]').forEach(b=>b.classList.toggle('active',on))}
-document.querySelectorAll('[data-drive]').forEach(b=>{const k=b.dataset.drive;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);setDrive(k,true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>setDrive(k,false)))});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','arrowup'].includes(k))setDrive('gas',true);if(['s','arrowdown',' '].includes(k))setDrive('brake',true);if(['a','arrowleft'].includes(k))setDrive('left',true);if(['d','arrowright'].includes(k))setDrive('right',true)});
-addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['w','arrowup'].includes(k))setDrive('gas',false);if(['s','arrowdown',' '].includes(k))setDrive('brake',false);if(['a','arrowleft'].includes(k))setDrive('left',false);if(['d','arrowright'].includes(k))setDrive('right',false)});
+document.querySelectorAll('[data-drive]').forEach(b=>{const k=b.dataset.drive;b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);setDrive(k,true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>setDrive(k,false)))});addEventListener('pointerup',()=>Object.keys(held).forEach(k=>setDrive(k,false)));addEventListener('blur',()=>Object.keys(held).forEach(k=>setDrive(k,false)));
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','arrowup'].includes(k))setDrive('gas',true);if(['s','arrowdown',' '].includes(k))setDrive('brake',true);if(['a','arrowleft'].includes(k))setDrive('left',true);if(['d','arrowright'].includes(k))setDrive('right',true);if(k==='r')setDrive('reverse',true)});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['w','arrowup'].includes(k))setDrive('gas',false);if(['s','arrowdown',' '].includes(k))setDrive('brake',false);if(['a','arrowleft'].includes(k))setDrive('left',false);if(['d','arrowright'].includes(k))setDrive('right',false);if(k==='r')setDrive('reverse',false)});
 function setCameraMode(){game.cameraMode=(game.cameraMode+1)%2;cameraToggle.textContent=game.cameraMode===0?'KAMERA: BELAKANG':'KAMERA: KABIN';showToast(game.cameraMode===0?'Kamera belakang':'Kamera kabin')}
 cameraToggle.onclick=setCameraMode;
-function startDriving(){game.active=true;game.speed=0;bus.position.set(0,0,-20);bus.rotation.set(0,0,0);document.body.classList.add('driving');document.querySelector('#drive-hint').textContent='GAS UNTUK JALAN • REM UNTUK BERHENTI';cameraToggle.textContent='KAMERA: BELAKANG';game.cameraMode=0;resize()}
+function startDriving(){game.active=true;game.speed=0;bus.position.set(0,0,-20);bus.rotation.set(0,0,0);document.body.classList.add('driving');document.querySelector('#drive-hint').textContent='TOMBOL KIRI/KANAN • GAS • REM • MUNDUR';cameraToggle.textContent='KAMERA: BELAKANG';game.cameraMode=0;resize()}
 function stopDriving(){game.active=false;game.speed=0;document.body.classList.remove('driving');for(const k of Object.keys(held))setDrive(k,false);resize()}
 document.querySelector('#play').onclick=startDriving;document.querySelector('#exit-drive').onclick=stopDriving;
 function updateDrive(dt){
- const accel=held.gas?7.5:0,braking=held.brake?13:0;
- game.speed=Math.max(0,Math.min(19,game.speed+accel*dt-braking*dt-(held.gas?0:2.1*dt)));
+ const accel=held.gas?7.5:0,reverseAccel=held.reverse?4.2:0,braking=held.brake?13:0;
+ game.speed=Math.max(-5,Math.min(19,game.speed+accel*dt-reverseAccel*dt-braking*dt-((held.gas||held.reverse)?0:2.1*dt)));
  const steerInput=(held.right?1:0)-(held.left?1:0);
- if(game.speed>.15){bus.rotation.y+=(steerInput*0.82*dt)*(Math.min(game.speed/5,1));const forward=new THREE.Vector3(0,0,1).applyQuaternion(bus.quaternion);bus.position.addScaledVector(forward,game.speed*dt);if(bus.position.z>98)bus.position.z=-88}
+ if(Math.abs(game.speed)>.15){bus.rotation.y+=(steerInput*0.82*dt)*(Math.min(Math.abs(game.speed)/5,1))*(game.speed<0?-1:1);const forward=new THREE.Vector3(0,0,1).applyQuaternion(bus.quaternion);bus.position.addScaledVector(forward,game.speed*dt);if(bus.position.z>98)bus.position.z=-88;if(bus.position.z< -98)bus.position.z=88}
  bus.position.x=Math.max(-7.2,Math.min(7.2,bus.position.x));
  // Simple traffic contact: slow the bus if it reaches another vehicle.
  game.collided=false;
  for(const c of traffic){const dx=Math.abs(c.v.position.x-bus.position.x),dz=Math.abs(c.v.position.z-bus.position.z);if(dx<2.1&&dz<5.4){game.speed=Math.min(game.speed,2.2);game.collided=true}}
- speedReadout.textContent=Math.round(game.speed*3.6);
+ speedReadout.textContent=Math.round(Math.abs(game.speed)*3.6);
 }
 function updateCamera(dt){
  const desired=new THREE.Vector3(),look=new THREE.Vector3();
