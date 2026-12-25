@@ -35,17 +35,78 @@ main{position:fixed;z-index:10;left:7vw;top:49%;transform:translateY(-45%);width
 <div id="hud"><div class="toprow"><div class="hudbox">KECEPATAN<strong><span id="speed">0</span> KM/J</strong></div><div class="right"><button class="hudbtn" id="cam">KAMERA</button><button class="hudbtn" id="exit">KELUAR</button></div><div class="hudbox">SALDO<strong id="money">Rp0</strong></div></div><div class="mission" id="mission"><b>PESANAN BARU</b><br>Menuju restoran untuk mengambil makanan.</div><div class="maptag" id="area">JAKARTA PUSAT</div><div class="bottom"><div class="controls"><button class="ctrl" data-k="left">◀<br>KIRI</button><button class="ctrl" data-k="right">▶<br>KANAN</button></div><div class="controls"><button class="ctrl brake" data-k="brake">REM</button><button class="ctrl big" data-k="gas">▲<br>GAS</button></div></div></div>
 <div class="toast" id="toast"></div><div class="panel" id="panel"><div class="card"><h2 id="ptitle">Pesanan selesai!</h2><p id="pbody"></p><button class="btn primary" id="continue">LANJUTKAN</button></div></div>
 <script>
-window.__ojolStartReady=false;window.__ojolStartPending=false;window.__startOjolGame=null;
+window.__ojolStartReady=false;window.__ojolStartPending=false;window.__startOjolGame=null;window.__ojolFallbackRunning=false;
+window.__startOjolFallback=function(){
+ if(window.__ojolFallbackRunning)return;
+ window.__ojolFallbackRunning=true;
+ const root=document.querySelector('#scene');root.innerHTML='';
+ const canvas=document.createElement('canvas');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';root.appendChild(canvas);
+ const ctx=canvas.getContext('2d');
+ const held={gas:false,left:false,right:false,brake:false};let w=0,h=0,dpr=1,speed=0,steer=0,playerX=0,distance=0,last=0,raf=0;
+ const cars=Array.from({length:9},(_,i)=>({lane:(i%3)-1,z:((i*.113)+.08)%1,color:['#d4d0c4','#9c4938','#3b4445','#315d8b'][i%4]}));
+ function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ resize();addEventListener('resize',resize);
+ const ctrls=[...document.querySelectorAll('[data-k]')];
+ ctrls.forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=true;b.classList.add('active');try{b.setPointerCapture(e.pointerId)}catch(_){}});});
+ function release(){Object.keys(held).forEach(k=>held[k]=false);ctrls.forEach(b=>b.classList.remove('active'))}
+ addEventListener('pointerup',release);addEventListener('pointercancel',release);addEventListener('blur',release);
+ document.body.classList.add('playing');
+ document.querySelector('#mission').innerHTML='<b>MODE RINGAN AKTIF</b><br>Hindari kendaraan dan jelajahi jalanan Jakarta.';
+ document.querySelector('#area').textContent='JAKARTA • MODE RINGAN';
+ document.querySelector('#money').textContent='Rp0';
+ document.querySelector('#toast').textContent='Mode ringan aktif — selamat berkendara!';
+ document.querySelector('#toast').classList.add('show');setTimeout(()=>document.querySelector('#toast').classList.remove('show'),2600);
+ document.querySelector('#cam').onclick=()=>{document.querySelector('#toast').textContent='Mode ringan menggunakan kamera belakang';document.querySelector('#toast').classList.add('show');setTimeout(()=>document.querySelector('#toast').classList.remove('show'),1800)};
+ document.querySelector('#exit').onclick=()=>{cancelAnimationFrame(raf);active=false;document.body.classList.remove('playing');release();window.__ojolFallbackRunning=false};
+ let active=true;
+ function rr(x,y,ww,hh,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,ww,hh,r);ctx.fill()}
+ function drawBike(x,y,scale,lean=0){
+  ctx.save();ctx.translate(x,y);ctx.rotate(lean);
+  ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(-10*scale,0,8*scale,17*scale,0,0,Math.PI*2);ctx.ellipse(10*scale,0,8*scale,17*scale,0,0,Math.PI*2);ctx.fill();
+  rr(-19*scale,-34*scale,38*scale,52*scale,10*scale,'#158348');rr(-22*scale,-49*scale,44*scale,20*scale,8*scale,'#202521');
+  ctx.fillStyle='#168a45';ctx.beginPath();ctx.roundRect(-25*scale,-68*scale,50*scale,28*scale,7*scale);ctx.fill();
+  ctx.fillStyle='#d8a17f';ctx.beginPath();ctx.arc(0,-70*scale,13*scale,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#202624';ctx.beginPath();ctx.arc(0,-75*scale,15*scale,Math.PI,Math.PI*2);ctx.fill();
+  rr(-5*scale,-32*scale,10*scale,7*scale,3*scale,'#f0e6c8');ctx.restore();
+ }
+ function drawCar(x,y,scale,color){
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);rr(-25,-22,50,48,8,color);rr(-19,-31,38,23,6,'#31474a');rr(-22,11,44,7,3,'#222');
+  rr(-22,13,8,6,2,'#efe8ce');rr(14,13,8,6,2,'#efe8ce');rr(-24,24,9,8,2,'#101010');rr(15,24,9,8,2,'#101010');ctx.restore();
+ }
+ function frame(now){
+  if(!active)return;const dt=Math.min((now-last)/1000||0,.04);last=now;
+  speed=Math.max(0,Math.min(95,speed+(held.gas?42:-18)*dt-(held.brake?95*dt:0)));
+  const turn=(held.left?1:0)-(held.right?1:0);steer+=(turn-steer)*Math.min(1,dt*8);playerX=Math.max(-1,Math.min(1,playerX+steer*dt*(.8+speed/80)));
+  distance+=speed*dt/3.6;
+  cars.forEach(c=>{c.z+=dt*(.13+speed/480);if(c.z>1.12)c.z=-.08-Math.random()*.7});
+  ctx.clearRect(0,0,w,h);
+  const sky=ctx.createLinearGradient(0,0,0,h*.62);sky.addColorStop(0,'#86aeb4');sky.addColorStop(1,'#d5d5bd');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#65745d';ctx.fillRect(0,h*.52,w,h*.48);
+  for(let i=0;i<14;i++){const z=i/14,yy=h*.28+z*h*.23,ww=w*(.055+z*.04),hh=h*(.16+z*.22);ctx.fillStyle=['#9d9d8e','#b1a895','#808d88','#c2b39d'][i%4];ctx.fillRect(i%2?0:w-ww,yy,ww,hh)}
+  ctx.fillStyle='#343735';ctx.beginPath();ctx.moveTo(w*.43,h*.36);ctx.lineTo(w*.57,h*.36);ctx.lineTo(w*.96,h);ctx.lineTo(w*.04,h);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#e6dfcc';ctx.lineWidth=2;ctx.setLineDash([18,18]);ctx.beginPath();ctx.moveTo(w*.5,h*.38);ctx.lineTo(w*.5,h);ctx.stroke();ctx.setLineDash([]);
+  [-1,1].forEach(v=>{ctx.strokeStyle='#e6dfcc';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w*(.5+v*.035),h*.4);ctx.lineTo(w*(.5+v*.43),h);ctx.stroke()});
+  cars.slice().sort((a,b)=>a.z-b.z).forEach(c=>{const z=c.z,yy=h*.38+z*z*h*.57,xx=w*.5+c.lane*z*w*.19,sc=.18+z*1.05;drawCar(xx,yy,sc,c.color)});
+  const bx=w*.5+playerX*w*.2,by=h*.82;drawBike(bx,by,Math.min(1.55,w/360),-steer*.2);
+  document.querySelector('#speed').textContent=Math.round(speed);
+  document.querySelector('#area').textContent=distance<450?'SUDIRMAN':distance<900?'THAMRIN':distance<1350?'MENTENG':'KUNINGAN';
+  if(distance>0&&Math.floor(distance)%300===0)document.querySelector('#mission').innerHTML='<b>MODE RINGAN</b><br>Jarak tempuh '+Math.floor(distance)+' meter. Tetap waspada!';
+  for(const c of cars){if(c.z>.88&&Math.abs(c.lane*0.26-playerX)<.12){speed=Math.max(0,speed-35*dt)}}
+  raf=requestAnimationFrame(frame);
+ }
+ frame(performance.now());
+};
 document.addEventListener('click',function(e){
  const button=e.target.closest('#start');if(!button)return;
  e.preventDefault();e.stopPropagation();
- if(typeof window.__startOjolGame==='function'){window.__startOjolGame();return;}
+ if(typeof window.__startOjolGame==='function'&&!window.__ojolFallbackRunning){window.__startOjolGame();return;}
+ if(window.__ojolFallbackRunning)return;
  window.__ojolStartPending=true;button.disabled=true;button.textContent='MEMUAT KOTA...';
- setTimeout(function(){if(!window.__ojolStartReady){button.disabled=false;button.textContent='COBA MULAI LAGI';}},10000);
+ setTimeout(function(){if(!window.__ojolStartReady&&!window.__ojolFallbackRunning){button.disabled=false;button.textContent='MODE RINGAN';window.__startOjolFallback();}},4500);
 },true);
-function showLoadError(){if(!window.__ojolStartReady){const b=document.querySelector('#start');if(b){b.disabled=false;b.textContent='GAGAL MEMUAT • COBA LAGI';}}}
-window.addEventListener('error',showLoadError);
-window.addEventListener('unhandledrejection',showLoadError);
+function fallbackOnError(){if(!window.__ojolStartReady&&window.__ojolStartPending&&!window.__ojolFallbackRunning)window.__startOjolFallback();}
+window.addEventListener('error',fallbackOnError);
+window.addEventListener('unhandledrejection',fallbackOnError);
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -79,9 +140,9 @@ function building(x,z,w,h,d,i){
  if(i%4===0)box(w*.7,.45,.12,green,0,1.2,d/2+.1,g);
  g.position.set(x,0,z);scene.add(g);
 }
-for(let s of [-1,1])for(let i=0;i<70;i++){let z=-305+i*8.8;let w=5+Math.random()*5,h=8+Math.random()*26,d=5+Math.random()*5;building(s*(15+Math.random()*5),z,w,h,d,i)}
+for(let s of [-1,1])for(let i=0;i<38;i++){let z=-305+i*8.8;let w=5+Math.random()*5,h=8+Math.random()*26,d=5+Math.random()*5;building(s*(15+Math.random()*5),z,w,h,d,i)}
 // recognizable street furniture
-for(let s of [-1,1])for(let i=0;i<44;i++){let z=-290+i*14;let trunk= new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,2.8,7),mat(0x574332));trunk.position.set(s*11.2,1.4,z);scene.add(trunk);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(0x426b48));crown.position.set(s*11.2,3.35,z);scene.add(crown)}
+for(let s of [-1,1])for(let i=20;i<40;i++){let z=-290+i*14;let trunk= new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,2.8,7),mat(0x574332));trunk.position.set(s*11.2,1.4,z);scene.add(trunk);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(0x426b48));crown.position.set(s*11.2,3.35,z);scene.add(crown)}
 function sign(text,x,z,color=0x267b50){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#'+color.toString(16).padStart(6,'0');ctx.fillRect(0,0,512,128);ctx.fillStyle='white';ctx.font='bold 52px Arial';ctx.textAlign='center';ctx.fillText(text,256,82);const tex=new THREE.CanvasTexture(c);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(7,1.8),new THREE.MeshBasicMaterial({map:tex}));mesh.position.set(x,5,z);mesh.rotation.y=x>0?-Math.PI/2:Math.PI/2;scene.add(mesh)}
 sign('JL. SUDIRMAN',-9,-35);sign('THAMRIN',9,55);sign('MENTENG',-9,145);sign('KUNINGAN',9,235);sign('SETIABUDI',-9,285);
 function makeBike(){
@@ -112,9 +173,9 @@ function car(color=0xc8c5b9){const g=new THREE.Group(),bodyMat=mat(color,.38,.18
  for(const x of [-width*.49,width*.49])for(const z of [-length*.31,length*.31]){const tire=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.19,16),dark);tire.rotation.z=Math.PI/2;tire.position.set(x,.38,z);g.add(tire);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.2,12),rim);hub.rotation.z=Math.PI/2;hub.position.set(x*1.01,.38,z);g.add(hub)}
  for(const x of [-.55,.55]){box(.28,.16,.04,lamp,x,.78,length/2+.015,g);box(.28,.15,.04,mat(0xc33d2d),x,.78,-length/2-.015,g)}
  box(.38,.12,.08,trim,0,.65,length/2+.05,g);box(.38,.12,.08,trim,0,.65,-length/2-.05,g);return g}
-const traffic=[];const carLanes=[-6,-2,2,6];for(let i=0;i<32;i++){let lane=i%4,v=car([0xd4d0c4,0x9c4938,0x3b4445,0xb5a57e,0xeeeeeb,0x315d8b][i%6]);v.position.set(carLanes[lane],.02,-290+i*18);scene.add(v);traffic.push({v,lane,speed:3.5+(i%5)*.6})}
+const traffic=[];const carLanes=[-6,-2,2,6];for(let i=0;i<16;i++){let lane=i%4,v=car([0xd4d0c4,0x9c4938,0x3b4445,0xb5a57e,0xeeeeeb,0x315d8b][i%6]);v.position.set(carLanes[lane],.02,-290+i*18);scene.add(v);traffic.push({v,lane,speed:3.5+(i%5)*.6})}
 function scooter(){const g=new THREE.Group(),rubber=mat(0x151716,.98),paint=mat(0xd9d8ce,.35,.12),chrome=mat(0xaab1ac,.3,.7);for(let z of [-.58,.58]){const w=new THREE.Mesh(new THREE.TorusGeometry(.29,.09,8,18),rubber);w.rotation.y=Math.PI/2;w.position.set(0,.34,z);g.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.12,12),chrome);hub.rotation.z=Math.PI/2;hub.position.set(0,.34,z);g.add(hub)}box(.58,.5,.88,paint,0,.75,-.05,g);box(.62,.17,.52,dark,0,1.05,-.2,g);box(.42,.3,.24,paint,0,1.13,.48,g);box(.08,.66,.08,chrome,0,.88,.55,g);box(.72,.07,.08,dark,0,1.27,.56,g);box(.44,.1,.4,dark,0,1.29,-.34,g);box(.35,.12,.08,mat(0xf1e6c5),0,1.17,.62,g);return g}
-for(let i=0;i<22;i++){let v=scooter();v.position.set(i%2?5.8:-5.8,.02,-285+i*26);scene.add(v);traffic.push({v,lane:i%2?1:-1,speed:4.2+(i%4)*.55})}
+for(let i=0;i<10;i++){let v=scooter();v.position.set(i%2?5.8:-5.8,.02,-285+i*26);scene.add(v);traffic.push({v,lane:i%2?1:-1,speed:4.2+(i%4)*.55})}
 // Mission markers along the Jakarta route.
 function marker(color,x,z,label){const group=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(1.4,.13,8,24),mat(color,.35,.15));ring.rotation.x=Math.PI/2;ring.position.y=.18;group.add(ring);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,4,8),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.45}));beam.position.y=2;group.add(beam);group.position.set(x,0,z);scene.add(group);return group}
 const restaurant=marker(0x69c65b,-4,-28,'RESTO'),customer=marker(0xf2a34b,4,68,'CUSTOMER');customer.visible=false;
